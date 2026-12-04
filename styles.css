@@ -266,47 +266,38 @@
   --accent: #b891eb;
 }
 
-/* 7. بانتون ٢٠٢٦ — Pantone 11-4201 Cloud Dancer (#F0EEE9) */
+/* 7. بانتون ٢٠٢٧ — Pantone 14-4812 Aqua Splash (#85CED1) */
 [data-palette="pantone"] {
-  --logo-bg: #f0eee9;
-  --logo-fg: #09090b;
-  --logo-border: rgba(9, 9, 11, 0.16);
+  --logo-bg: #85ced1;
+  --logo-fg: #0b0b0c;
+  --logo-border: transparent;
 
-  --primary: #f0eee9;
-  --primary-hover: #e4e0d8;
-  --primary-fg: #09090b;
-  --primary-soft: rgba(120, 115, 106, 0.14);
-  --primary-soft-border: rgba(120, 115, 106, 0.3);
+  --primary: #85ced1;
+  --primary-hover: #70bfc3;
+  --primary-fg: #0b0b0c;
+  --primary-soft: rgba(133, 206, 209, 0.22);
+  --primary-soft-border: rgba(57, 136, 140, 0.34);
 
-  --accent: #524e47;
-  --ring: rgba(120, 115, 106, 0.42);
-}
-
-[data-palette="pantone"][data-mode="light"] .btn-primary {
-  border-color: #cbc6bc;
-}
-
-[data-palette="pantone"][data-mode="light"] .ui-switch[aria-checked="true"] {
-  background: #524e47;
-  border-color: #524e47;
+  --accent: #358387;
+  --ring: rgba(133, 206, 209, 0.55);
 }
 
 [data-palette="pantone"][data-mode="dark"] {
-  --logo-bg: #f0eee9;
+  --logo-bg: #85ced1;
   --logo-fg: #0b0b0c;
-  --logo-border: rgba(240, 238, 233, 0.35);
+  --logo-border: rgba(133, 206, 209, 0.34);
 
-  --primary: #f0eee9;
-  --primary-hover: #ffffff;
+  --primary: #85ced1;
+  --primary-hover: #9ad9dc;
   --primary-fg: #0b0b0c;
-  --primary-soft: rgba(240, 238, 233, 0.14);
-  --primary-soft-border: rgba(240, 238, 233, 0.28);
+  --primary-soft: rgba(133, 206, 209, 0.16);
+  --primary-soft-border: rgba(133, 206, 209, 0.34);
 
-  --accent: #f0eee9;
-  --ring: rgba(240, 238, 233, 0.45);
+  --accent: #85ced1;
+  --ring: rgba(133, 206, 209, 0.5);
 }
 
-[data-palette="pantone"][data-mode="dark"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+[data-palette="pantone"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
   background: #0b0b0c;
 }
 

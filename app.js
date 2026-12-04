@@ -63,10 +63,10 @@
       ],
     },
     pantone: {
-      heading: "بانتون ٢٠٢٦ — Cloud Dancer",
-      desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٦ (PANTONE 11-4201 Cloud Dancer — #F0EEE9) بطابع أبيض دافئ هادئ ونقي.",
+      heading: "بانتون ٢٠٢٧ — Aqua Splash",
+      desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٧ (PANTONE 14-4812 Aqua Splash — #85CED1) بدرجة مائية زجاجية مشرقة ومنعشة.",
       tokens: [
-        { name: "الشعار", hex: "#F0EEE9" },
+        { name: "الشعار", hex: "#85CED1" },
         { name: "الرمز", hex: "#0B0B0C" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
@@ -90,7 +90,7 @@
   };
 
   const state = {
-    palette: "lavender",
+    palette: "pantone",
     style: "seaglass",
     mode: "dark",
     progress: 74,
