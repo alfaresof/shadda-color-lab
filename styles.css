@@ -242,6 +242,74 @@
   --accent: #e08247;
 }
 
+/* 6. خزامى — Saudi Ceremonial Lavender (#9767D2) */
+[data-palette="lavender"] {
+  --logo-bg: #9767d2;
+  --logo-fg: #ffffff;
+  --logo-border: transparent;
+
+  --primary: #9767d2;
+  --primary-hover: #8352c2;
+  --primary-fg: #ffffff;
+  --primary-soft: rgba(151, 103, 210, 0.14);
+  --primary-soft-border: rgba(151, 103, 210, 0.34);
+
+  --accent: #7a48b8;
+  --ring: rgba(151, 103, 210, 0.48);
+}
+
+[data-palette="lavender"][data-mode="dark"] {
+  --logo-border: rgba(181, 142, 232, 0.32);
+  --primary-hover: #a97ce0;
+  --primary-soft: rgba(151, 103, 210, 0.22);
+  --primary-soft-border: rgba(181, 142, 232, 0.36);
+  --accent: #b891eb;
+}
+
+/* 7. بانتون ٢٠٢٦ — Pantone 11-4201 Cloud Dancer (#F0EEE9) */
+[data-palette="pantone"] {
+  --logo-bg: #f0eee9;
+  --logo-fg: #09090b;
+  --logo-border: rgba(9, 9, 11, 0.16);
+
+  --primary: #f0eee9;
+  --primary-hover: #e4e0d8;
+  --primary-fg: #09090b;
+  --primary-soft: rgba(120, 115, 106, 0.14);
+  --primary-soft-border: rgba(120, 115, 106, 0.3);
+
+  --accent: #524e47;
+  --ring: rgba(120, 115, 106, 0.42);
+}
+
+[data-palette="pantone"][data-mode="light"] .btn-primary {
+  border-color: #cbc6bc;
+}
+
+[data-palette="pantone"][data-mode="light"] .ui-switch[aria-checked="true"] {
+  background: #524e47;
+  border-color: #524e47;
+}
+
+[data-palette="pantone"][data-mode="dark"] {
+  --logo-bg: #f0eee9;
+  --logo-fg: #0b0b0c;
+  --logo-border: rgba(240, 238, 233, 0.35);
+
+  --primary: #f0eee9;
+  --primary-hover: #ffffff;
+  --primary-fg: #0b0b0c;
+  --primary-soft: rgba(240, 238, 233, 0.14);
+  --primary-soft-border: rgba(240, 238, 233, 0.28);
+
+  --accent: #f0eee9;
+  --ring: rgba(240, 238, 233, 0.45);
+}
+
+[data-palette="pantone"][data-mode="dark"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+  background: #0b0b0c;
+}
+
 /* ============================================================
    SURFACE STYLE OVERRIDES: SEA GLASS vs NORMAL (SHADCN)
    NO GRADIENTS ANYWHERE — PURE FLAT CANVAS + FROSTED NOISE

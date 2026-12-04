@@ -52,6 +52,26 @@
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
+    lavender: {
+      heading: "خزامى — Saudi Lavender",
+      desc: "لون الخزامى السعودي المستوحى من سجاد المراسم الملكية وصحاري المملكة في الربيع (#9767D2).",
+      tokens: [
+        { name: "الشعار", hex: "#9767D2" },
+        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
+        { name: "النص", light: "#09090B", dark: "#F4F4F5" },
+      ],
+    },
+    pantone: {
+      heading: "بانتون ٢٠٢٦ — Cloud Dancer",
+      desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٦ (PANTONE 11-4201 Cloud Dancer — #F0EEE9) بطابع أبيض دافئ هادئ ونقي.",
+      tokens: [
+        { name: "الشعار", hex: "#F0EEE9" },
+        { name: "الرمز", hex: "#0B0B0C" },
+        { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
+        { name: "النص", light: "#09090B", dark: "#F4F4F5" },
+      ],
+    },
   };
 
   const TAB_CONTENT = {
@@ -70,7 +90,7 @@
   };
 
   const state = {
-    palette: "burgundy",
+    palette: "lavender",
     style: "seaglass",
     mode: "dark",
     progress: 74,
@@ -243,6 +263,12 @@
       syncControls();
     } else if (e.key === "5") {
       state.palette = "terracotta";
+      syncControls();
+    } else if (e.key === "6") {
+      state.palette = "lavender";
+      syncControls();
+    } else if (e.key === "7") {
+      state.palette = "pantone";
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
       state.style = state.style === "normal" ? "seaglass" : "normal";
