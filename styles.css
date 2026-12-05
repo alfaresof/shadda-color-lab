@@ -237,6 +237,18 @@
 }
 
 [data-palette="teal"][data-mode="dark"] {
+  --canvas: #1f1f1f;
+  --surface: #272727;
+  --surface-subtle: #303030;
+  --surface-hover: #3a3a3a;
+  --glass-bg: rgba(44, 44, 46, 0.72);
+  --glass-bg-strong: rgba(54, 54, 56, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+  --acrylic-shell: rgba(58, 60, 64, 0.54);
+  --acrylic-shell-strong: rgba(66, 68, 72, 0.72);
+  --acrylic-core: rgba(38, 38, 40, 0.84);
+  --acrylic-inset: rgba(29, 29, 31, 0.78);
+
   --logo-border: rgba(50, 191, 202, 0.25);
   --primary-hover: #47ced8;
   --accent: #32bfca;
@@ -307,13 +319,25 @@
 }
 
 [data-palette="pantone"][data-mode="dark"] {
+  --canvas: #1f1f1f;
+  --surface: #272727;
+  --surface-subtle: #303030;
+  --surface-hover: #3a3a3a;
+  --glass-bg: rgba(44, 44, 46, 0.72);
+  --glass-bg-strong: rgba(54, 54, 56, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+  --acrylic-shell: rgba(58, 60, 64, 0.54);
+  --acrylic-shell-strong: rgba(66, 68, 72, 0.72);
+  --acrylic-core: rgba(38, 38, 40, 0.84);
+  --acrylic-inset: rgba(29, 29, 31, 0.78);
+
   --logo-bg: #85ced1;
-  --logo-fg: #0b0b0c;
+  --logo-fg: #1f1f1f;
   --logo-border: rgba(133, 206, 209, 0.34);
 
   --primary: #85ced1;
   --primary-hover: #9ad9dc;
-  --primary-fg: #0b0b0c;
+  --primary-fg: #1f1f1f;
   --primary-soft: rgba(133, 206, 209, 0.16);
   --primary-soft-border: rgba(133, 206, 209, 0.34);
 
@@ -365,6 +389,18 @@
 }
 
 [data-palette="pantone-cloud"][data-mode="dark"] {
+  --canvas: #1f1f1f;
+  --surface: #272727;
+  --surface-subtle: #303030;
+  --surface-hover: #3a3a3a;
+  --glass-bg: rgba(44, 44, 46, 0.72);
+  --glass-bg-strong: rgba(54, 54, 56, 0.84);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+  --acrylic-shell: rgba(58, 60, 64, 0.54);
+  --acrylic-shell-strong: rgba(66, 68, 72, 0.72);
+  --acrylic-core: rgba(38, 38, 40, 0.84);
+  --acrylic-inset: rgba(29, 29, 31, 0.78);
+
   --logo-border: rgba(133, 206, 209, 0.34);
   --primary-hover: #9ad9dc;
   --primary-soft: rgba(133, 206, 209, 0.16);

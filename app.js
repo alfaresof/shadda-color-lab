@@ -34,11 +34,11 @@
     },
     teal: {
       heading: "فيروزي — Turquoise",
-      desc: "لون الشعار الفيروزي المشرق (#32BFCA) على خلفية موحّدة لمقارنة مباشرة بين جميع الخيارات.",
+      desc: "لون الشعار الفيروزي المشرق (#32BFCA) مع خلفية رمادي جرافيت داكن (#1F1F1F) في الوضع الداكن.",
       tokens: [
         { name: "الشعار", hex: "#32BFCA" },
         { name: "الرمز", hex: "#FFFFFF" },
-        { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
+        { name: "الخلفية", light: "#EFEFF1", dark: "#1F1F1F" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
@@ -64,11 +64,11 @@
     },
     pantone: {
       heading: "بانتون ٢٧ — Aqua Splash",
-      desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٧ (PANTONE 14-4812 Aqua Splash — #85CED1) بدرجة مائية زجاجية مشرقة ومنعشة.",
+      desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٧ (PANTONE 14-4812 Aqua Splash — #85CED1) مع خلفية #1F1F1F في الوضع الداكن.",
       tokens: [
         { name: "الشعار", hex: "#85CED1" },
-        { name: "الرمز", hex: "#0B0B0C" },
-        { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
+        { name: "الرمز", light: "#0B0B0C", dark: "#1F1F1F" },
+        { name: "الخلفية", light: "#EFEFF1", dark: "#1F1F1F" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
@@ -78,7 +78,7 @@
       tokens: [
         { name: "البحر (٢٧)", hex: "#85CED1" },
         { name: "الرمز", hex: "#0F2426" },
-        { name: "السحاب (٢٦)", light: "#F0EEE9", dark: "#0B0B0C" },
+        { name: "السحاب (٢٦)", light: "#F0EEE9", dark: "#1F1F1F" },
         { name: "النص", light: "#122426", dark: "#F0EEE9" },
       ],
     },
