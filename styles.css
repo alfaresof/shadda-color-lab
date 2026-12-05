@@ -278,6 +278,42 @@
   --accent: #e08247;
 }
 
+/* ============================================================
+   EDITORIAL HIGH-CONTRAST B&W + SURGICAL PRIMARY POP (LIGHT MODE)
+   For Gold (#D9A130), Crimson (#BA3727), and Terracotta (#C56930)
+   Inspired by stark black & white ink print with selective primary accents
+   ============================================================ */
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] {
+  --canvas: #f2f2f0;
+  --surface: #ffffff;
+  --surface-subtle: #f5f5f3;
+  --surface-hover: #eaeae6;
+  --border: rgba(10, 10, 10, 0.16);
+  --border-strong: #0a0a0a;
+
+  --fg: #0a0a0a;
+  --fg-secondary: #262626;
+  --fg-muted: #595959;
+  --wordmark-ink: #0a0a0a;
+
+  /* Neutral B&W washes instead of pastel color tints — keep primary strictly surgical */
+  --primary-soft: rgba(10, 10, 10, 0.06);
+  --primary-soft-border: rgba(10, 10, 10, 0.18);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-subtle: rgba(242, 242, 240, 0.65);
+  --glass-border: rgba(10, 10, 10, 0.14);
+  --glass-border-outer: rgba(10, 10, 10, 0.16);
+
+  --acrylic-shell: rgba(255, 255, 255, 0.68);
+  --acrylic-shell-strong: rgba(255, 255, 255, 0.84);
+  --acrylic-rim: rgba(10, 10, 10, 0.16);
+  --acrylic-core: rgba(255, 255, 255, 0.9);
+  --acrylic-core-border: rgba(10, 10, 10, 0.14);
+  --acrylic-inset: rgba(244, 244, 242, 0.86);
+}
+
 /* 6. خزامى — Saudi Ceremonial Lavender (#9767D2) */
 [data-palette="lavender"] {
   --logo-bg: #9767d2;
@@ -1858,4 +1894,98 @@ kbd {
 .copy-toast.is-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   EDITORIAL B&W + SURGICAL PRIMARY POP COMPONENT OVERRIDES
+   (Applies to Gold, Crimson, and Terracotta in Light Mode)
+   ============================================================ */
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .comp-num {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .nav-link.is-active {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .seg-btn.is-active,
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .tab-trigger[aria-selected="true"] {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .palette-btn.is-active {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+  box-shadow: none;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .btn-secondary {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .btn-secondary:hover {
+  background: #242424;
+  border-color: #242424;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .btn-outline {
+  border-color: #0a0a0a;
+  color: #0a0a0a;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .btn-outline:hover {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .badge-soft,
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .kpi-delta {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: rgba(10, 10, 10, 0.24);
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .status-dot {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .spark-area {
+  fill: rgba(10, 10, 10, 0.05);
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .spark-line {
+  stroke: var(--primary);
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .spark-dot-pin {
+  background: var(--primary);
+  border-color: #0a0a0a;
+  box-shadow: none;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .alert-box {
+  background: #ffffff;
+  border: 1.5px solid #0a0a0a;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .avatar-mark {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"] .progress-track {
+  background: #ffffff;
+  border-color: #0a0a0a;
+}
+
+:is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"][data-style="acrylic"] .logo-stacked .shadda-mark-svg {
+  box-shadow: inset 0 1.5px 0 var(--acrylic-spec), 0 0 0 1px rgba(10, 10, 10, 0.16);
 }
