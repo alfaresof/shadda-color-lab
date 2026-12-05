@@ -63,13 +63,23 @@
       ],
     },
     pantone: {
-      heading: "بانتون ٢٠٢٧ — Aqua Splash",
+      heading: "بانتون ٢٧ — Aqua Splash",
       desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٧ (PANTONE 14-4812 Aqua Splash — #85CED1) بدرجة مائية زجاجية مشرقة ومنعشة.",
       tokens: [
         { name: "الشعار", hex: "#85CED1" },
         { name: "الرمز", hex: "#0B0B0C" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
+      ],
+    },
+    "pantone-cloud": {
+      heading: "بانتون ٢٧ سحابي — Cloud & Sea",
+      desc: "مزيج بين السحاب والبحر: لون بانتون ٢٠٢٧ (Aqua Splash #85CED1) فوق خلفية بانتون ٢٠٢٦ (Cloud Dancer #F0EEE9).",
+      tokens: [
+        { name: "البحر (٢٧)", hex: "#85CED1" },
+        { name: "الرمز", hex: "#0F2426" },
+        { name: "السحاب (٢٦)", light: "#F0EEE9", dark: "#0B0B0C" },
+        { name: "النص", light: "#122426", dark: "#F0EEE9" },
       ],
     },
   };
@@ -90,9 +100,9 @@
   };
 
   const state = {
-    palette: "pantone",
+    palette: "pantone-cloud",
     style: "seaglass",
-    mode: "dark",
+    mode: "light",
     progress: 74,
   };
 
@@ -177,10 +187,14 @@
     renderTokens();
   }
 
-  // Palette buttons (5 colors)
+  // Palette buttons (8 colors)
   document.querySelectorAll("[data-set-palette]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.palette = btn.getAttribute("data-set-palette");
+      // Automatically show the Cloud Dancer (#F0EEE9) sky canvas when selecting "بانتون ٢٧ سحابي"
+      if (state.palette === "pantone-cloud") {
+        state.mode = "light";
+      }
       syncControls();
     });
   });
@@ -269,6 +283,10 @@
       syncControls();
     } else if (e.key === "7") {
       state.palette = "pantone";
+      syncControls();
+    } else if (e.key === "8") {
+      state.palette = "pantone-cloud";
+      state.mode = "light";
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
       state.style = state.style === "normal" ? "seaglass" : "normal";

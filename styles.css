@@ -301,6 +301,59 @@
   background: #0b0b0c;
 }
 
+/* 8. بانتون ٢٧ سحابي — Cloud Dancer (#F0EEE9) + Aqua Splash (#85CED1) */
+[data-palette="pantone-cloud"] {
+  --logo-bg: #85ced1;
+  --logo-fg: #0f2426;
+  --logo-border: transparent;
+
+  --primary: #85ced1;
+  --primary-hover: #70bfc3;
+  --primary-fg: #0f2426;
+  --primary-soft: rgba(133, 206, 209, 0.24);
+  --primary-soft-border: rgba(47, 125, 130, 0.34);
+
+  --accent: #2f7d82;
+  --ring: rgba(133, 206, 209, 0.58);
+}
+
+[data-palette="pantone-cloud"][data-mode="light"] {
+  --wordmark-ink: #122426;
+
+  --canvas: #f0eee9;
+  --surface: #faf9f6;
+  --surface-subtle: #e7e4dc;
+  --surface-hover: #ddd9cf;
+  --border: #dcd8ce;
+  --border-strong: #c5c0b4;
+
+  --fg: #122426;
+  --fg-secondary: #394d4f;
+  --fg-muted: #677778;
+
+  --glass-bg: rgba(252, 251, 248, 0.64);
+  --glass-bg-strong: rgba(252, 251, 248, 0.84);
+  --glass-bg-subtle: rgba(235, 232, 224, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.92);
+  --glass-border-outer: rgba(47, 125, 130, 0.2);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(18, 36, 38, 0.05);
+  --glass-shadow: 0 14px 32px -14px rgba(18, 36, 38, 0.12), 0 2px 8px -2px rgba(18, 36, 38, 0.04);
+}
+
+[data-palette="pantone-cloud"][data-mode="dark"] {
+  --logo-border: rgba(133, 206, 209, 0.34);
+  --primary-hover: #9ad9dc;
+  --primary-soft: rgba(133, 206, 209, 0.16);
+  --primary-soft-border: rgba(133, 206, 209, 0.34);
+  --accent: #85ced1;
+  --fg: #f0eee9;
+  --wordmark-ink: #f0eee9;
+}
+
+[data-palette="pantone-cloud"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+  background: #0f2426;
+}
+
 /* ============================================================
    SURFACE STYLE OVERRIDES: SEA GLASS vs NORMAL (SHADCN)
    NO GRADIENTS ANYWHERE — PURE FLAT CANVAS + FROSTED NOISE
