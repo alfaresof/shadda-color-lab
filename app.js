@@ -90,8 +90,8 @@
       body: "يُظهر هذا التبويب كيف ينسجم لون شعار شدّة مع الأسطح والحدود والعناوين بألوان صافية بدون أي تدرجات لونية.",
     },
     surface: {
-      title: "الفرق بين Sea Glass و Normal",
-      body: "في Normal (shadcn) تعتمد البطاقات على حدود دقيقة وأسطح صلبة، بينما يضيف Sea Glass شفافية زجاجية مصنفرة مع ملمس Noise ناعم فوق لون خلفية صافٍ بدون تدرجات.",
+      title: "الفرق بين الأنماط الثلاثة",
+      body: "Normal (shadcn) بأسطح صلبة، وSea Glass بزجاج مصنفر وملمس Noise واضح، وAcrylic (CUSPAI) بألواح أكريليك مزدوجة الإطار فوق شبكة هندسية وقنوات زجاجية شفافة.",
     },
     contrast: {
       title: "خلفية موحّدة للمقارنة العادلة",
@@ -101,7 +101,7 @@
 
   const state = {
     palette: "pantone-cloud",
-    style: "seaglass",
+    style: "acrylic",
     mode: "light",
     progress: 74,
   };
@@ -133,7 +133,12 @@
     headingEl.textContent = info.heading;
     descEl.textContent = info.desc;
 
-    const styleName = state.style === "seaglass" ? "Sea Glass" : "Normal (shadcn)";
+    const styleLabels = {
+      normal: "Normal (shadcn)",
+      seaglass: "Sea Glass",
+      acrylic: "Acrylic (CUSPAI)",
+    };
+    const styleName = styleLabels[state.style] || "Normal (shadcn)";
     const modeName = state.mode === "dark" ? "داكن" : "فاتح";
     styleLabelEl.textContent = `${styleName} · ${modeName}`;
 
@@ -289,7 +294,9 @@
       state.mode = "light";
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
-      state.style = state.style === "normal" ? "seaglass" : "normal";
+      const styles = ["normal", "seaglass", "acrylic"];
+      const next = (styles.indexOf(state.style) + 1) % styles.length;
+      state.style = styles[next];
       syncControls();
     } else if (e.key.toLowerCase() === "d") {
       state.mode = state.mode === "light" ? "dark" : "light";

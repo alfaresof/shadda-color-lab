@@ -88,6 +88,18 @@
   --glass-border-outer: rgba(9, 9, 11, 0.1);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(9, 9, 11, 0.05);
   --glass-shadow: 0 14px 32px -14px rgba(9, 9, 11, 0.14), 0 2px 8px -2px rgba(9, 9, 11, 0.05);
+
+  /* CUSPAI Frosted Acrylic Slab Tokens (Light) */
+  --acrylic-shell: rgba(255, 255, 255, 0.54);
+  --acrylic-shell-strong: rgba(255, 255, 255, 0.72);
+  --acrylic-rim: rgba(255, 255, 255, 0.95);
+  --acrylic-spec: rgba(255, 255, 255, 0.98);
+  --acrylic-bottom-seam: rgba(15, 20, 26, 0.11);
+  --acrylic-core: rgba(238, 240, 243, 0.78);
+  --acrylic-core-border: rgba(15, 20, 26, 0.08);
+  --acrylic-inset: rgba(226, 229, 234, 0.65);
+  --acrylic-shadow: 0 20px 38px -18px rgba(15, 20, 26, 0.22), 0 4px 12px -4px rgba(15, 20, 26, 0.08);
+  --acrylic-grid-line: rgba(15, 20, 26, 0.075);
 }
 
 [data-mode="dark"] {
@@ -114,6 +126,18 @@
   --glass-border-outer: rgba(255, 255, 255, 0.1);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
   --glass-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.82);
+
+  /* CUSPAI Frosted Acrylic Slab Tokens (Dark) */
+  --acrylic-shell: rgba(42, 44, 49, 0.52);
+  --acrylic-shell-strong: rgba(48, 50, 56, 0.72);
+  --acrylic-rim: rgba(255, 255, 255, 0.2);
+  --acrylic-spec: rgba(255, 255, 255, 0.22);
+  --acrylic-bottom-seam: rgba(0, 0, 0, 0.55);
+  --acrylic-core: rgba(22, 23, 26, 0.84);
+  --acrylic-core-border: rgba(255, 255, 255, 0.08);
+  --acrylic-inset: rgba(14, 15, 17, 0.76);
+  --acrylic-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.88), 0 4px 14px -4px rgba(0, 0, 0, 0.55);
+  --acrylic-grid-line: rgba(255, 255, 255, 0.065);
 }
 
 /* ============================================================
@@ -366,6 +390,13 @@
   --radius-tab: 9999px;
 }
 
+[data-style="acrylic"] {
+  --radius-card: 26px;
+  --radius-control: 12px;
+  --radius-pill: 10px;
+  --radius-tab: 12px;
+}
+
 html,
 body {
   min-height: 100%;
@@ -403,6 +434,118 @@ body {
 [data-mode="dark"] .seaglass-grain {
   opacity: 0.28;
   mix-blend-mode: overlay;
+}
+
+/* ============ CUSPAI Architectural Grid + Translucent Conduits (Zero Gradients) ============ */
+.acrylic-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 320ms var(--ease);
+}
+
+[data-style="acrylic"] .acrylic-backdrop {
+  opacity: 1;
+}
+
+.acrylic-grid {
+  position: absolute;
+  inset: 0;
+  background-size: 48px 48px;
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 48 0 L 0 0 0 48' fill='none' stroke='%230F141A' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+[data-mode="dark"] .acrylic-grid {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 48 0 L 0 0 0 48' fill='none' stroke='%23FFFFFF' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Translucent frosted glass floor conduits (echoing CUSPAI green tracks) */
+.acrylic-conduit {
+  position: absolute;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-soft-border);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.conduit-h-1 {
+  top: 239px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-inline: none;
+}
+
+.conduit-h-2 {
+  top: 623px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-inline: none;
+}
+
+.conduit-v-1 {
+  top: 0;
+  bottom: 0;
+  right: calc(50% - 265px);
+  width: 12px;
+  border-block: none;
+}
+
+.conduit-v-2 {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 313px);
+  width: 12px;
+  border-block: none;
+}
+
+.conduit-pulse {
+  position: absolute;
+  background: var(--primary);
+  opacity: 0.72;
+  border-radius: 2px;
+}
+
+.conduit-h-1 .conduit-pulse {
+  top: 3px;
+  height: 4px;
+  width: 26px;
+  animation: conduit-x 7s linear infinite;
+}
+
+.conduit-h-2 .conduit-pulse {
+  top: 3px;
+  height: 4px;
+  width: 22px;
+  animation: conduit-x 9.5s linear infinite reverse;
+}
+
+.conduit-v-1 .conduit-pulse {
+  left: 3px;
+  width: 4px;
+  height: 26px;
+  animation: conduit-y 8s linear infinite;
+}
+
+.conduit-v-2 .conduit-pulse {
+  left: 3px;
+  width: 4px;
+  height: 22px;
+  animation: conduit-y 10.5s linear infinite reverse;
+}
+
+@keyframes conduit-x {
+  0% { right: -40px; }
+  100% { right: 105%; }
+}
+
+@keyframes conduit-y {
+  0% { top: -40px; }
+  100% { top: 105%; }
 }
 
 /* ============ Page Shell ============ */
@@ -457,6 +600,19 @@ body {
 [data-style="seaglass"][data-mode="dark"] .control-dock::after {
   opacity: 0.26;
   mix-blend-mode: overlay;
+}
+
+/* CUSPAI Acrylic Control Dock */
+[data-style="acrylic"] .control-dock {
+  background: var(--acrylic-shell-strong);
+  backdrop-filter: blur(24px) saturate(135%);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  border: 1.5px solid var(--acrylic-rim);
+  box-shadow:
+    inset 0 1.5px 0 var(--acrylic-spec),
+    inset 0 -2px 0 var(--acrylic-bottom-seam),
+    var(--acrylic-shadow);
+  padding: 12px 16px;
 }
 
 .dock-group {
@@ -633,6 +789,146 @@ body {
 [data-style="seaglass"][data-mode="dark"] .ui-card::after {
   opacity: 0.28;
   mix-blend-mode: overlay;
+}
+
+/* ============ CUSPAI Frosted Double-Bezel Acrylic Slabs ============ */
+[data-style="acrylic"] .ui-card {
+  background: var(--acrylic-shell);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1.5px solid var(--acrylic-rim);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  box-shadow:
+    inset 0 2px 0 var(--acrylic-spec),
+    inset 0 -3px 0 var(--acrylic-bottom-seam),
+    var(--acrylic-shadow);
+  overflow: hidden;
+}
+
+[data-style="acrylic"] .ui-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Inner recessed machined satin plate inside thick frosted outer bezel */
+[data-style="acrylic"] .ui-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: calc(var(--radius-card) - 8px);
+  background: var(--acrylic-core);
+  border: 1px solid var(--acrylic-core-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Tactile fine frosted polycarbonate grain over slab */
+[data-style="acrylic"] .ui-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--glass-noise);
+  background-size: 140px 140px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+[data-style="acrylic"][data-mode="dark"] .ui-card::after {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+}
+
+/* CUSPAI Navbar slab padding */
+[data-style="acrylic"] .comp-navbar {
+  padding: 18px 26px;
+}
+
+/* Micro-engraved dual hardware port dots next to module number */
+[data-style="acrylic"] .card-title-wrap::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  flex-shrink: 0;
+}
+
+[data-style="acrylic"] .comp-num {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+}
+
+/* Backlit frosted acrylic bezel around Shadda squircle mark (CUSPAI signature tile) */
+[data-style="acrylic"] .logo-stage {
+  background: var(--acrylic-inset);
+  border: 1px solid var(--acrylic-core-border);
+  border-radius: 16px;
+}
+
+[data-style="acrylic"] .logo-stacked .shadda-mark-svg {
+  padding: 8px;
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  background: var(--acrylic-shell-strong);
+  border: 1.5px solid var(--acrylic-rim);
+  box-shadow:
+    inset 0 1.5px 0 var(--acrylic-spec),
+    0 0 0 5px var(--primary-soft);
+}
+
+/* Recessed chambers for sparkline, inputs, switches, tabs, tokens */
+[data-style="acrylic"] .sparkline-box,
+[data-style="acrylic"] .switch-row,
+[data-style="acrylic"] .tabs-list,
+[data-style="acrylic"] .tab-panel,
+[data-style="acrylic"] .ui-input,
+[data-style="acrylic"] .token-chip {
+  background: var(--acrylic-inset);
+  border-color: var(--acrylic-core-border);
+}
+
+[data-style="acrylic"] .btn-primary,
+[data-style="acrylic"] .btn-secondary,
+[data-style="acrylic"] .seg-btn.is-active,
+[data-style="acrylic"] .tab-trigger[aria-selected="true"] {
+  box-shadow: none;
+}
+
+[data-style="acrylic"] .btn-secondary {
+  background: var(--acrylic-inset);
+  border-color: var(--acrylic-core-border);
+}
+
+[data-style="acrylic"] .palette-btn {
+  background: var(--acrylic-inset);
+  border-color: var(--acrylic-core-border);
+}
+
+[data-style="acrylic"] .palette-btn.is-active {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+[data-style="acrylic"] .segmented {
+  background: var(--acrylic-inset);
+  border-color: var(--acrylic-core-border);
+}
+
+[data-style="acrylic"] .seg-btn.is-active,
+[data-style="acrylic"] .tab-trigger[aria-selected="true"] {
+  background: var(--surface);
+}
+
+[data-style="acrylic"] .alert-box {
+  border-radius: 14px;
 }
 
 .card-head {

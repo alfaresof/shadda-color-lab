@@ -1,15 +1,24 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-palette="pantone-cloud" data-style="seaglass" data-mode="light">
+<html lang="ar" dir="rtl" data-palette="pantone-cloud" data-style="acrylic" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مختبر ألوان شدّة — Shadda Color Lab</title>
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <!-- Sea Glass Flat Noise Layer (Zero Gradients) -->
   <div class="seaglass-backdrop" aria-hidden="true">
     <div class="seaglass-grain"></div>
+  </div>
+
+  <!-- CUSPAI Acrylic Architectural Grid + Translucent Conduits -->
+  <div class="acrylic-backdrop" aria-hidden="true">
+    <div class="acrylic-grid"></div>
+    <div class="acrylic-conduit conduit-h-1"><span class="conduit-pulse"></span></div>
+    <div class="acrylic-conduit conduit-h-2"><span class="conduit-pulse"></span></div>
+    <div class="acrylic-conduit conduit-v-1"><span class="conduit-pulse"></span></div>
+    <div class="acrylic-conduit conduit-v-2"><span class="conduit-pulse"></span></div>
   </div>
 
   <main class="page-shell">
@@ -101,15 +110,19 @@
       </div>
 
       <div class="dock-group">
-        <!-- Style Mode Switch: Normal (shadcn) vs Sea Glass -->
+        <!-- Style Mode Switch: Normal (shadcn) vs Sea Glass vs Acrylic (CUSPAI) -->
         <div class="segmented" role="group" aria-label="نمط التصميم">
           <button type="button" class="seg-btn" data-set-style="normal" aria-pressed="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/></svg>
             <span>Normal (shadcn)</span>
           </button>
-          <button type="button" class="seg-btn is-active" data-set-style="seaglass" aria-pressed="true">
+          <button type="button" class="seg-btn" data-set-style="seaglass" aria-pressed="false">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
             <span>Sea Glass</span>
+          </button>
+          <button type="button" class="seg-btn is-active" data-set-style="acrylic" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Acrylic (CUSPAI)</span>
           </button>
         </div>
 
@@ -352,7 +365,7 @@
           <div class="alert-content">
             <div class="alert-title">معاينة فورية لنظام الألوان</div>
             <p class="alert-desc">
-              يمكنك تبديل خيارات الألوان الثمانية والانتقال بين <strong>Sea Glass</strong> و<strong>Normal</strong> وبين الفاتح والداكن بألوان صافية بدون تدرجات.
+              يمكنك تبديل خيارات الألوان الثمانية والانتقال بين <strong>Acrylic (CUSPAI)</strong> و<strong>Sea Glass</strong> و<strong>Normal</strong> وبين الفاتح والداكن.
             </p>
           </div>
         </div>
@@ -395,11 +408,11 @@
 
     <!-- Footer Shortcut Legend -->
     <footer class="lab-footer">
-      <span>مختبر ألوان شدّة — ٨ ألوان × فاتح/داكن × Sea Glass/Normal (بدون تدرجات)</span>
+      <span>مختبر ألوان شدّة — ٨ ألوان × فاتح/داكن × Normal / Sea Glass / Acrylic (CUSPAI)</span>
       <div class="kbd-hint">
         <span>اختصارات سريعة:</span>
         <kbd>1</kbd>–<kbd>8</kbd><span>للألوان</span>
-        <kbd>G</kbd><span>Sea Glass / Normal</span>
+        <kbd>G</kbd><span>تبديل النمط الزجاجي</span>
         <kbd>D</kbd><span>فاتح / داكن</span>
       </div>
     </footer>
@@ -407,6 +420,6 @@
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=9"></script>
 </body>
 </html>
