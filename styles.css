@@ -149,26 +149,30 @@
    5. terracotta (#C56930)
    ============================================================ */
 
-/* 1. ذهبي — Gold */
+/* 1. ذهبي — Gold (#FCC86C) */
 [data-palette="gold"] {
-  --logo-bg: #d9a130;
-  --logo-fg: #ffffff;
+  --logo-bg: #fcc86c;
+  --logo-fg: #0a0a0a;
   --logo-border: transparent;
 
-  --primary: #d9a130;
-  --primary-hover: #c69024;
-  --primary-fg: #0b0b0c;
-  --primary-soft: rgba(217, 161, 48, 0.16);
-  --primary-soft-border: rgba(217, 161, 48, 0.36);
+  --primary: #fcc86c;
+  --primary-hover: #f2b74e;
+  --primary-fg: #0a0a0a;
+  --primary-soft: rgba(252, 200, 108, 0.2);
+  --primary-soft-border: rgba(252, 200, 108, 0.42);
 
-  --accent: #ad7b14;
-  --ring: rgba(217, 161, 48, 0.5);
+  --accent: #b87e14;
+  --ring: rgba(252, 200, 108, 0.55);
 }
 
 [data-palette="gold"][data-mode="dark"] {
-  --logo-border: rgba(217, 161, 48, 0.28);
-  --primary-hover: #e5b042;
-  --accent: #e8b64c;
+  --logo-border: rgba(252, 200, 108, 0.34);
+  --primary-hover: #fdd58c;
+  --accent: #fcc86c;
+}
+
+[data-palette="gold"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+  background: #0a0a0a;
 }
 
 /* 2. أحمر قرمزي — Crimson */
