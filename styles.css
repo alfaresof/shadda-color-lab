@@ -454,6 +454,45 @@
   background: #0f2426;
 }
 
+/* 9. عنابي ذهبي — Royal Burgundy (#7A1F31) + Gold (#FCC86C) */
+[data-palette="burgundy-gold"] {
+  --logo-bg: #7a1f31;
+  --logo-fg: #fcc86c;
+  --logo-border: rgba(252, 200, 108, 0.42);
+
+  --primary: #7a1f31;
+  --primary-hover: #641726;
+  --primary-fg: #fcc86c;
+  --primary-soft: rgba(252, 200, 108, 0.2);
+  --primary-soft-border: rgba(122, 31, 49, 0.32);
+
+  --accent: #7a1f31;
+  --ring: rgba(252, 200, 108, 0.65);
+}
+
+[data-palette="burgundy-gold"][data-mode="light"] {
+  --canvas: #f4f1ee;
+  --surface: #ffffff;
+  --surface-subtle: #ebe6e1;
+  --surface-hover: #e2dad3;
+  --border: rgba(122, 31, 49, 0.16);
+  --border-strong: rgba(122, 31, 49, 0.38);
+
+  --fg: #18080c;
+  --fg-secondary: #482830;
+  --fg-muted: #765c62;
+  --wordmark-ink: #18080c;
+}
+
+[data-palette="burgundy-gold"][data-mode="dark"] {
+  --logo-border: rgba(252, 200, 108, 0.36);
+  --primary-hover: #91263b;
+  --primary-soft: rgba(122, 31, 49, 0.34);
+  --primary-soft-border: rgba(252, 200, 108, 0.34);
+  --accent: #fcc86c;
+  --ring: rgba(252, 200, 108, 0.52);
+}
+
 /* ============================================================
    SURFACE STYLE OVERRIDES: SEA GLASS vs NORMAL (SHADCN)
    NO GRADIENTS ANYWHERE — PURE FLAT CANVAS + FROSTED NOISE
@@ -1992,4 +2031,50 @@ kbd {
 
 :is([data-palette="gold"], [data-palette="crimson"], [data-palette="terracotta"])[data-mode="light"][data-style="acrylic"] .logo-stacked .shadda-mark-svg {
   box-shadow: inset 0 1.5px 0 var(--acrylic-spec), 0 0 0 1px rgba(10, 10, 10, 0.16);
+}
+
+/* Royal Burgundy + Gold dual-accent component accents */
+[data-palette="burgundy-gold"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+  background: #fcc86c;
+}
+
+[data-palette="burgundy-gold"] .status-dot {
+  background: #fcc86c;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.22);
+}
+
+[data-palette="burgundy-gold"] .progress-fill {
+  background: #fcc86c;
+}
+
+[data-palette="burgundy-gold"][data-mode="light"] .progress-track {
+  background: #f5eff0;
+  border-color: rgba(122, 31, 49, 0.32);
+}
+
+[data-palette="burgundy-gold"][data-mode="light"] .comp-num {
+  background: #7a1f31;
+  color: #fcc86c;
+  border-color: #7a1f31;
+}
+
+[data-palette="burgundy-gold"][data-mode="light"] .spark-dot-pin {
+  background: #fcc86c;
+  border-color: #7a1f31;
+}
+
+[data-palette="burgundy-gold"][data-mode="dark"] .comp-num {
+  background: rgba(122, 31, 49, 0.45);
+  color: #fcc86c;
+  border-color: rgba(252, 200, 108, 0.35);
+}
+
+[data-palette="burgundy-gold"][data-mode="dark"] .spark-dot-pin {
+  background: #7a1f31;
+  border-color: #fcc86c;
+}
+
+[data-palette="burgundy-gold"] .card-title-wrap::before {
+  background: #fcc86c;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.25);
 }

@@ -82,6 +82,16 @@
         { name: "النص", light: "#122426", dark: "#F0EEE9" },
       ],
     },
+    "burgundy-gold": {
+      heading: "عنابي ذهبي — Royal Burgundy & Gold",
+      desc: "مزيج ملكي فاخر يجمع العنابي العميق (#7A1F31) مع الذهبي المضيء (#FCC86C) في الشعار والأزرار والمؤشرات.",
+      tokens: [
+        { name: "العنابي", hex: "#7A1F31" },
+        { name: "الذهبي", hex: "#FCC86C" },
+        { name: "الخلفية", light: "#F4F1EE", dark: "#0B0B0C" },
+        { name: "النص", light: "#18080C", dark: "#F4F4F5" },
+      ],
+    },
   };
 
   const TAB_CONTENT = {
@@ -100,7 +110,7 @@
   };
 
   const state = {
-    palette: "pantone-cloud",
+    palette: "burgundy-gold",
     style: "acrylic",
     mode: "light",
     progress: 74,
@@ -292,6 +302,9 @@
     } else if (e.key === "8") {
       state.palette = "pantone-cloud";
       state.mode = "light";
+      syncControls();
+    } else if (e.key === "9") {
+      state.palette = "burgundy-gold";
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
       const styles = ["normal", "seaglass", "acrylic"];
