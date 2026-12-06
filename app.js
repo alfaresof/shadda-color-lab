@@ -92,6 +92,16 @@
         { name: "النص", light: "#18080C", dark: "#F4F4F5" },
       ],
     },
+    "gold-burgundy": {
+      heading: "ذهبي عنابي — Gold & Burgundy",
+      desc: "الذهبي (#FCC86C) للشعار والأزرار الرئيسية مع العنابي (#7A1F31) كلون ثانوي للأزرار المساندة والشارات والمؤشرات.",
+      tokens: [
+        { name: "الشعار", hex: "#FCC86C" },
+        { name: "الثانوي", hex: "#7A1F31" },
+        { name: "الخلفية", light: "#F4F1EE", dark: "#0B0B0C" },
+        { name: "النص", light: "#18080C", dark: "#F4F4F5" },
+      ],
+    },
   };
 
   const TAB_CONTENT = {
@@ -110,7 +120,7 @@
   };
 
   const state = {
-    palette: "burgundy-gold",
+    palette: "gold-burgundy",
     style: "acrylic",
     mode: "light",
     progress: 74,
@@ -305,6 +315,9 @@
       syncControls();
     } else if (e.key === "9") {
       state.palette = "burgundy-gold";
+      syncControls();
+    } else if (e.key === "0") {
+      state.palette = "gold-burgundy";
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
       const styles = ["normal", "seaglass", "acrylic"];

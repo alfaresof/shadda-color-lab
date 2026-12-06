@@ -493,6 +493,45 @@
   --ring: rgba(252, 200, 108, 0.5);
 }
 
+/* 10. ذهبي عنابي — Primary Gold (#FCC86C) + Secondary Burgundy (#7A1F31) */
+[data-palette="gold-burgundy"] {
+  --logo-bg: #fcc86c;
+  --logo-fg: #0a0a0a;
+  --logo-border: transparent;
+
+  --primary: #fcc86c;
+  --primary-hover: #f2b74e;
+  --primary-fg: #0a0a0a;
+  --primary-soft: rgba(122, 31, 49, 0.12);
+  --primary-soft-border: rgba(122, 31, 49, 0.3);
+
+  --accent: #7a1f31;
+  --ring: rgba(252, 200, 108, 0.58);
+}
+
+[data-palette="gold-burgundy"][data-mode="light"] {
+  --canvas: #f4f1ee;
+  --surface: #ffffff;
+  --surface-subtle: #ebe6e1;
+  --surface-hover: #e2dad3;
+  --border: rgba(122, 31, 49, 0.14);
+  --border-strong: rgba(122, 31, 49, 0.34);
+
+  --fg: #18080c;
+  --fg-secondary: #482830;
+  --fg-muted: #765c62;
+  --wordmark-ink: #18080c;
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] {
+  --logo-border: rgba(252, 200, 108, 0.36);
+  --primary-hover: #fdd58c;
+  --primary-soft: rgba(122, 31, 49, 0.32);
+  --primary-soft-border: rgba(224, 118, 139, 0.36);
+  --accent: #e0768b;
+  --ring: rgba(252, 200, 108, 0.52);
+}
+
 /* ============================================================
    SURFACE STYLE OVERRIDES: SEA GLASS vs NORMAL (SHADCN)
    NO GRADIENTS ANYWHERE — PURE FLAT CANVAS + FROSTED NOISE
@@ -2088,4 +2127,71 @@ kbd {
 [data-palette="burgundy-gold"] .card-title-wrap::before {
   background: #fcc86c;
   box-shadow: 0 0 0 3px rgba(252, 200, 108, 0.25);
+}
+
+/* Gold (Primary) + Burgundy (Secondary) component accents */
+[data-palette="gold-burgundy"] .btn-secondary {
+  background: #7a1f31;
+  color: #ffffff;
+  border-color: #7a1f31;
+}
+
+[data-palette="gold-burgundy"] .btn-secondary:hover {
+  background: #641726;
+  border-color: #641726;
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .btn-secondary:hover {
+  background: #91263b;
+  border-color: #91263b;
+}
+
+[data-palette="gold-burgundy"] .ui-switch[aria-checked="true"] .ui-switch-thumb {
+  background: #0a0a0a;
+}
+
+[data-palette="gold-burgundy"] .status-dot {
+  background: #7a1f31;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.2);
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .status-dot {
+  background: #e0768b;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.35);
+}
+
+[data-palette="gold-burgundy"] .progress-fill {
+  background: #7a1f31;
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .progress-fill {
+  background: #b5354e;
+}
+
+[data-palette="gold-burgundy"][data-mode="light"] .spark-line {
+  stroke: #c4881c;
+}
+
+[data-palette="gold-burgundy"][data-mode="light"] .spark-dot-pin {
+  background: #7a1f31;
+  border-color: #fcc86c;
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .spark-line {
+  stroke: #fcc86c;
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .spark-dot-pin {
+  background: #e0768b;
+  border-color: #fcc86c;
+}
+
+[data-palette="gold-burgundy"] .card-title-wrap::before {
+  background: #7a1f31;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.22);
+}
+
+[data-palette="gold-burgundy"][data-mode="dark"] .card-title-wrap::before {
+  background: #e0768b;
+  box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.35);
 }
