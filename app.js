@@ -102,6 +102,48 @@
         { name: "النص", light: "#18080C", dark: "#F4F4F5" },
       ],
     },
+    "burgundy-classic": {
+      heading: "عنابي ١ — Classic Burgundy",
+      primaryHex: "#7A1F31",
+      secondaryHex: "#FCC86C",
+      lightCanvas: "#E8DED2",
+      darkCanvas: "#1B191C",
+      desc: "العنابي الكلاسيكي (#7A1F31) للشعار والأزرار الرئيسية مع الأصفر الذهبي (#FCC86C) كلون ثانوي فوق خلفية #E8DED2 أو #1B191C.",
+      tokens: [
+        { name: "العنابي", hex: "#7A1F31" },
+        { name: "الثانوي", hex: "#FCC86C" },
+        { name: "الخلفية", light: "#E8DED2", dark: "#1B191C" },
+        { name: "النص", light: "#1B191C", dark: "#F3ECE4" },
+      ],
+    },
+    "burgundy-plum": {
+      heading: "عنابي ٢ — Deep Plum Burgundy",
+      primaryHex: "#6F1E3E",
+      secondaryHex: "#FCC86C",
+      lightCanvas: "#E8DED2",
+      darkCanvas: "#1B191C",
+      desc: "العنابي العميق المائل للبرقوقي (#6F1E3E) مع الأصفر الذهبي (#FCC86C) كلون ثانوي فوق خلفية #E8DED2 أو #1B191C.",
+      tokens: [
+        { name: "العنابي", hex: "#6F1E3E" },
+        { name: "الثانوي", hex: "#FCC86C" },
+        { name: "الخلفية", light: "#E8DED2", dark: "#1B191C" },
+        { name: "النص", light: "#1B191C", dark: "#F3ECE4" },
+      ],
+    },
+    "burgundy-vivid": {
+      heading: "عنابي ٣ — Vivid Burgundy",
+      primaryHex: "#AB2A46",
+      secondaryHex: "#FCC86C",
+      lightCanvas: "#E8DED2",
+      darkCanvas: "#1B191C",
+      desc: "العنابي الزاهي المشرق (#AB2A46) مع الأصفر الذهبي (#FCC86C) كلون ثانوي فوق خلفية #E8DED2 أو #1B191C.",
+      tokens: [
+        { name: "العنابي", hex: "#AB2A46" },
+        { name: "الثانوي", hex: "#FCC86C" },
+        { name: "الخلفية", light: "#E8DED2", dark: "#1B191C" },
+        { name: "النص", light: "#1B191C", dark: "#F3ECE4" },
+      ],
+    },
   };
 
   const TAB_CONTENT = {
@@ -120,10 +162,13 @@
   };
 
   const state = {
-    palette: "gold-burgundy",
+    palette: "burgundy-classic",
     style: "acrylic",
     mode: "light",
     progress: 74,
+    customPrimary: null,
+    customSecondary: null,
+    customCanvas: null,
   };
 
   const headingEl = document.getElementById("palette-heading");
@@ -136,6 +181,132 @@
   const progressValueEl = document.getElementById("progress-value");
   const progressFillEl = document.getElementById("progress-fill");
   const boostBtn = document.getElementById("boost-progress-btn");
+
+  const pickPrimary = document.getElementById("pick-primary");
+  const pickSecondary = document.getElementById("pick-secondary");
+  const pickCanvas = document.getElementById("pick-canvas");
+  const valPrimary = document.getElementById("val-primary");
+  const valSecondary = document.getElementById("val-secondary");
+  const valCanvas = document.getElementById("val-canvas");
+  const resetBtn = document.getElementById("reset-colors-btn");
+
+  function hexToRgb(hex) {
+    const clean = hex.replace("#", "");
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16),
+    };
+  }
+
+  function luminance({ r, g, b }) {
+    const f = (c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+
+  function shadeHex(hex, delta) {
+    const { r, g, b } = hexToRgb(hex);
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    return (
+      "#" +
+      [clamp(r + delta), clamp(g + delta), clamp(b + delta)]
+        .map((v) => v.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase()
+    );
+  }
+
+  function clearCustomVars() {
+    const vars = [
+      "--logo-bg",
+      "--logo-fg",
+      "--primary",
+      "--primary-hover",
+      "--primary-fg",
+      "--accent",
+      "--ring",
+      "--secondary",
+      "--secondary-hover",
+      "--secondary-fg",
+      "--secondary-soft",
+      "--secondary-soft-border",
+      "--primary-soft",
+      "--primary-soft-border",
+      "--canvas",
+      "--surface",
+      "--surface-subtle",
+      "--surface-hover",
+    ];
+    vars.forEach((v) => html.style.removeProperty(v));
+  }
+
+  function applyCustomOverrides() {
+    clearCustomVars();
+    const info = PALETTES[state.palette];
+    const basePrimary = (info.primaryHex || "#7A1F31").toUpperCase();
+    const baseSecondary = (info.secondaryHex || "#FCC86C").toUpperCase();
+    const baseCanvas = (state.mode === "dark" ? info.darkCanvas || "#1B191C" : info.lightCanvas || "#E8DED2").toUpperCase();
+
+    const activePrimary = (state.customPrimary || basePrimary).toUpperCase();
+    const activeSecondary = (state.customSecondary || baseSecondary).toUpperCase();
+    const activeCanvas = (state.customCanvas || baseCanvas).toUpperCase();
+
+    if (state.customPrimary) {
+      const rgb = hexToRgb(activePrimary);
+      const isLightPrimary = luminance(rgb) > 0.45;
+      html.style.setProperty("--logo-bg", activePrimary);
+      html.style.setProperty("--logo-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
+      html.style.setProperty("--primary", activePrimary);
+      html.style.setProperty("--primary-hover", shadeHex(activePrimary, state.mode === "dark" ? 18 : -18));
+      html.style.setProperty("--primary-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
+      if (state.mode === "light") {
+        html.style.setProperty("--accent", activePrimary);
+      }
+      html.style.setProperty("--ring", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.45)`);
+    }
+
+    if (state.customSecondary) {
+      const rgb = hexToRgb(activeSecondary);
+      const isLightSec = luminance(rgb) > 0.42;
+      html.style.setProperty("--secondary", activeSecondary);
+      html.style.setProperty("--secondary-hover", shadeHex(activeSecondary, -16));
+      html.style.setProperty("--secondary-fg", isLightSec ? "#1B191C" : "#FFFFFF");
+      const softAlpha = state.mode === "dark" ? 0.18 : 0.28;
+      const borderAlpha = state.mode === "dark" ? 0.4 : 0.48;
+      html.style.setProperty("--secondary-soft", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${softAlpha})`);
+      html.style.setProperty("--secondary-soft-border", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${borderAlpha})`);
+      html.style.setProperty("--primary-soft", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${softAlpha})`);
+      html.style.setProperty("--primary-soft-border", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${borderAlpha})`);
+      if (state.mode === "dark") {
+        html.style.setProperty("--accent", activeSecondary);
+      }
+    }
+
+    if (state.customCanvas) {
+      const rgb = hexToRgb(activeCanvas);
+      const isDarkBg = luminance(rgb) < 0.25;
+      html.style.setProperty("--canvas", activeCanvas);
+      html.style.setProperty("--surface", shadeHex(activeCanvas, isDarkBg ? 11 : 12));
+      html.style.setProperty("--surface-subtle", shadeHex(activeCanvas, isDarkBg ? 20 : -11));
+      html.style.setProperty("--surface-hover", shadeHex(activeCanvas, isDarkBg ? 30 : -20));
+    }
+
+    if (pickPrimary) {
+      pickPrimary.value = activePrimary;
+      valPrimary.textContent = activePrimary;
+    }
+    if (pickSecondary) {
+      pickSecondary.value = activeSecondary;
+      valSecondary.textContent = activeSecondary;
+    }
+    if (pickCanvas) {
+      pickCanvas.value = activeCanvas;
+      valCanvas.textContent = activeCanvas;
+    }
+  }
 
   let toastTimer = null;
 
@@ -163,8 +334,11 @@
     styleLabelEl.textContent = `${styleName} · ${modeName}`;
 
     tokenStripEl.innerHTML = "";
-    info.tokens.forEach((t) => {
-      const hex = t.hex || t[state.mode];
+    info.tokens.forEach((t, idx) => {
+      let hex = t.hex || t[state.mode];
+      if (idx === 0 && state.customPrimary) hex = state.customPrimary.toUpperCase();
+      if (idx === 1 && state.customSecondary) hex = state.customSecondary.toUpperCase();
+      if (idx === 2 && state.customCanvas) hex = state.customCanvas.toUpperCase();
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "token-chip";
@@ -209,20 +383,53 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
+    applyCustomOverrides();
     renderTokens();
   }
 
-  // Palette buttons (8 colors)
+  // Palette buttons
   document.querySelectorAll("[data-set-palette]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.palette = btn.getAttribute("data-set-palette");
-      // Automatically show the Cloud Dancer (#F0EEE9) sky canvas when selecting "بانتون ٢٧ سحابي"
+      state.customPrimary = null;
       if (state.palette === "pantone-cloud") {
         state.mode = "light";
       }
       syncControls();
     });
   });
+
+  // Live color pickers
+  if (pickPrimary) {
+    pickPrimary.addEventListener("input", (e) => {
+      state.customPrimary = e.target.value.toUpperCase();
+      applyCustomOverrides();
+      renderTokens();
+    });
+  }
+  if (pickSecondary) {
+    pickSecondary.addEventListener("input", (e) => {
+      state.customSecondary = e.target.value.toUpperCase();
+      applyCustomOverrides();
+      renderTokens();
+    });
+  }
+  if (pickCanvas) {
+    pickCanvas.addEventListener("input", (e) => {
+      state.customCanvas = e.target.value.toUpperCase();
+      applyCustomOverrides();
+      renderTokens();
+    });
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.customPrimary = null;
+      state.customSecondary = null;
+      state.customCanvas = null;
+      syncControls();
+      showToast("تمت إعادة ضبط الألوان الافتراضية");
+    });
+  }
 
   // Style buttons (Normal vs Sea Glass)
   document.querySelectorAll("[data-set-style]").forEach((btn) => {
@@ -236,6 +443,7 @@
   document.querySelectorAll("[data-set-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.mode = btn.getAttribute("data-set-mode");
+      state.customCanvas = null;
       syncControls();
     });
   });
@@ -285,39 +493,20 @@
     progressFillEl.parentElement.setAttribute("aria-valuenow", String(state.progress));
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (1-3 for Burgundy shades, G for style, D for light/dark)
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.key === "1") {
-      state.palette = "gold";
+      state.palette = "burgundy-classic";
+      state.customPrimary = null;
       syncControls();
     } else if (e.key === "2") {
-      state.palette = "crimson";
+      state.palette = "burgundy-plum";
+      state.customPrimary = null;
       syncControls();
     } else if (e.key === "3") {
-      state.palette = "burgundy";
-      syncControls();
-    } else if (e.key === "4") {
-      state.palette = "teal";
-      syncControls();
-    } else if (e.key === "5") {
-      state.palette = "terracotta";
-      syncControls();
-    } else if (e.key === "6") {
-      state.palette = "lavender";
-      syncControls();
-    } else if (e.key === "7") {
-      state.palette = "pantone";
-      syncControls();
-    } else if (e.key === "8") {
-      state.palette = "pantone-cloud";
-      state.mode = "light";
-      syncControls();
-    } else if (e.key === "9") {
-      state.palette = "burgundy-gold";
-      syncControls();
-    } else if (e.key === "0") {
-      state.palette = "gold-burgundy";
+      state.palette = "burgundy-vivid";
+      state.customPrimary = null;
       syncControls();
     } else if (e.key.toLowerCase() === "g") {
       const styles = ["normal", "seaglass", "acrylic"];
@@ -326,6 +515,7 @@
       syncControls();
     } else if (e.key.toLowerCase() === "d") {
       state.mode = state.mode === "light" ? "dark" : "light";
+      state.customCanvas = null;
       syncControls();
     }
   });

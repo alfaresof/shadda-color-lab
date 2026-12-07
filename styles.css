@@ -2183,3 +2183,285 @@ kbd {
   background: #e0768b;
   box-shadow: 0 0 0 3px rgba(122, 31, 49, 0.35);
 }
+
+/* ============================================================
+   HIDDEN PALETTES UTILITY (Preserves all prior palettes in code)
+   ============================================================ */
+.is-hidden-palette {
+  display: none !important;
+}
+
+/* ============================================================
+   BURGUNDY STUDIO — 3 SHADES + #E8DED2 / #1B191C + YELLOW SECONDARY
+   1. burgundy-classic (#7A1F31)
+   2. burgundy-plum    (#6F1E3E)
+   3. burgundy-vivid   (#AB2A46)
+   ============================================================ */
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) {
+  --secondary: #fcc86c;
+  --secondary-hover: #f2b74e;
+  --secondary-fg: #1b191c;
+  --secondary-soft: rgba(252, 200, 108, 0.26);
+  --secondary-soft-border: rgba(204, 145, 36, 0.45);
+
+  --logo-fg: #ffffff;
+  --primary-fg: #ffffff;
+  --primary-soft: var(--secondary-soft);
+  --primary-soft-border: var(--secondary-soft-border);
+}
+
+[data-palette="burgundy-classic"] {
+  --logo-bg: #7a1f31;
+  --logo-border: transparent;
+  --primary: #7a1f31;
+  --primary-hover: #641726;
+  --accent: #7a1f31;
+  --ring: rgba(122, 31, 49, 0.42);
+}
+
+[data-palette="burgundy-plum"] {
+  --logo-bg: #6f1e3e;
+  --logo-border: transparent;
+  --primary: #6f1e3e;
+  --primary-hover: #5a1631;
+  --accent: #6f1e3e;
+  --ring: rgba(111, 30, 62, 0.44);
+}
+
+[data-palette="burgundy-vivid"] {
+  --logo-bg: #ab2a46;
+  --logo-border: transparent;
+  --primary: #ab2a46;
+  --primary-hover: #912039;
+  --accent: #ab2a46;
+  --ring: rgba(171, 42, 70, 0.45);
+}
+
+/* Exact Light Canvas for Burgundy Studio: #E8DED2 */
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="light"] {
+  --canvas: #e8ded2;
+  --surface: #f5efe7;
+  --surface-subtle: #dfd3c4;
+  --surface-hover: #d5c7b5;
+  --border: rgba(27, 25, 28, 0.14);
+  --border-strong: rgba(27, 25, 28, 0.3);
+
+  --fg: #1b191c;
+  --fg-secondary: #433b40;
+  --fg-muted: #6e6467;
+  --wordmark-ink: #1b191c;
+
+  --glass-bg: rgba(247, 241, 234, 0.66);
+  --glass-bg-strong: rgba(249, 244, 238, 0.84);
+  --glass-bg-subtle: rgba(226, 214, 200, 0.56);
+  --glass-border: rgba(255, 252, 247, 0.88);
+  --glass-border-outer: rgba(27, 25, 28, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(27, 25, 28, 0.05);
+  --glass-shadow: 0 14px 32px -14px rgba(27, 25, 28, 0.14), 0 2px 8px -2px rgba(27, 25, 28, 0.05);
+
+  --acrylic-shell: rgba(250, 246, 240, 0.58);
+  --acrylic-shell-strong: rgba(250, 246, 240, 0.78);
+  --acrylic-rim: rgba(255, 252, 247, 0.94);
+  --acrylic-core: rgba(241, 233, 223, 0.82);
+  --acrylic-core-border: rgba(27, 25, 28, 0.1);
+  --acrylic-inset: rgba(229, 219, 206, 0.72);
+}
+
+/* Exact Dark Canvas for Burgundy Studio: #1B191C */
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="dark"] {
+  --canvas: #1b191c;
+  --surface: #242126;
+  --surface-subtle: #2e2a30;
+  --surface-hover: #38333b;
+  --border: rgba(232, 222, 210, 0.14);
+  --border-strong: rgba(232, 222, 210, 0.26);
+
+  --fg: #f3ece4;
+  --fg-secondary: #cfc5ba;
+  --fg-muted: #9b9188;
+  --wordmark-ink: #f3ece4;
+
+  --logo-border: rgba(232, 222, 210, 0.24);
+  --secondary-soft: rgba(252, 200, 108, 0.16);
+  --secondary-soft-border: rgba(252, 200, 108, 0.38);
+  --primary-soft: var(--secondary-soft);
+  --primary-soft-border: var(--secondary-soft-border);
+  --accent: var(--secondary);
+  --ring: rgba(252, 200, 108, 0.48);
+
+  --glass-bg: rgba(38, 34, 41, 0.74);
+  --glass-bg-strong: rgba(48, 43, 52, 0.86);
+  --glass-bg-subtle: rgba(232, 222, 210, 0.05);
+  --glass-border: rgba(232, 222, 210, 0.16);
+  --glass-border-outer: rgba(232, 222, 210, 0.1);
+  --glass-highlight: inset 0 1px 0 rgba(232, 222, 210, 0.14), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.82);
+
+  --acrylic-shell: rgba(54, 48, 58, 0.56);
+  --acrylic-shell-strong: rgba(62, 56, 67, 0.76);
+  --acrylic-rim: rgba(232, 222, 210, 0.2);
+  --acrylic-core: rgba(34, 31, 36, 0.86);
+  --acrylic-core-border: rgba(232, 222, 210, 0.09);
+  --acrylic-inset: rgba(25, 22, 27, 0.78);
+}
+
+/* Yellow Secondary Identity Presence across Burgundy Studio */
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) .btn-secondary {
+  background: var(--secondary);
+  color: var(--secondary-fg);
+  border-color: var(--secondary);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) .btn-secondary:hover {
+  background: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) .status-dot {
+  background: var(--secondary);
+  box-shadow: 0 0 0 3px var(--secondary-soft);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) .progress-fill {
+  background: var(--secondary);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"]) .card-title-wrap::before {
+  background: var(--secondary);
+  box-shadow: 0 0 0 3px var(--secondary-soft);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="light"] .comp-num {
+  background: var(--secondary-soft);
+  color: #1b191c;
+  border-color: var(--secondary-soft-border);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="dark"] .comp-num {
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  border-color: var(--secondary-soft-border);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="light"] .spark-dot-pin {
+  background: var(--secondary);
+  border-color: var(--primary);
+}
+
+:is([data-palette="burgundy-classic"], [data-palette="burgundy-plum"], [data-palette="burgundy-vivid"])[data-mode="dark"] .spark-dot-pin {
+  background: var(--primary);
+  border-color: var(--secondary);
+}
+
+/* ============ Live Custom Color Picker Controls in Dock ============ */
+.dock-customizer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.picker-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 8px;
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg-secondary);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease);
+}
+
+[data-style="seaglass"] .color-ctrl {
+  border-radius: 9999px;
+  background: var(--glass-bg-subtle);
+  border-color: var(--glass-border-outer);
+}
+
+[data-style="acrylic"] .color-ctrl {
+  background: var(--acrylic-inset);
+  border-color: var(--acrylic-core-border);
+}
+
+.color-ctrl:hover {
+  border-color: var(--border-strong);
+  color: var(--fg);
+}
+
+.color-ctrl input[type="color"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+
+.color-ctrl input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-ctrl input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.color-ctrl-hex {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--fg);
+  direction: ltr;
+  min-width: 58px;
+}
+
+.palette-hex-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--fg-muted);
+  direction: ltr;
+}
+
+.reset-colors-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 160ms var(--ease);
+}
+
+[data-style="seaglass"] .reset-colors-btn {
+  border-radius: 9999px;
+}
+
+.reset-colors-btn:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
