@@ -181,6 +181,7 @@
   const progressValueEl = document.getElementById("progress-value");
   const progressFillEl = document.getElementById("progress-fill");
   const boostBtn = document.getElementById("boost-progress-btn");
+  const gradientsGridEl = document.getElementById("gradients-grid");
 
   const pickPrimary = document.getElementById("pick-primary");
   const pickSecondary = document.getElementById("pick-secondary");
@@ -241,6 +242,71 @@
       "--surface-hover",
     ];
     vars.forEach((v) => html.style.removeProperty(v));
+  }
+
+  function renderGradients(primaryHex, secondaryHex, canvasHex) {
+    if (!gradientsGridEl) return;
+    const deeper = shadeHex(primaryHex, -26);
+    const brighter = shadeHex(primaryHex, 28);
+    const darkBase = "#1B191C";
+    const lightBase = "#E8DED2";
+
+    const pRgb = hexToRgb(primaryHex);
+    const sRgb = hexToRgb(secondaryHex);
+
+    const presets = [
+      {
+        name: "مخمل عنابي",
+        tag: "عميق · هيرو",
+        css: `linear-gradient(135deg, ${darkBase} 0%, ${primaryHex} 56%, ${brighter} 100%)`,
+        stops: `${darkBase} → ${primaryHex} → ${brighter}`,
+        light: false,
+      },
+      {
+        name: "غروب ملكي",
+        tag: "عنابي + أصفر",
+        css: `linear-gradient(125deg, ${deeper} 0%, ${primaryHex} 48%, ${secondaryHex} 100%)`,
+        stops: `${deeper} → ${primaryHex} → ${secondaryHex}`,
+        light: false,
+      },
+      {
+        name: "حرير دافئ",
+        tag: "خلفية ناعمة",
+        css: `radial-gradient(circle at 82% 18%, rgba(${sRgb.r}, ${sRgb.g}, ${sRgb.b}, 0.58) 0%, transparent 56%), radial-gradient(circle at 16% 88%, rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.24) 0%, transparent 58%), ${lightBase}`,
+        stops: `${lightBase} + ${primaryHex} + ${secondaryHex}`,
+        light: true,
+      },
+    ];
+
+    gradientsGridEl.innerHTML = "";
+    presets.forEach((g) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `gradient-card${g.light ? " is-light-grad" : ""}`;
+      card.style.background = g.css;
+      card.title = "انقر لنسخ كود CSS";
+      card.innerHTML = `
+        <div class="gradient-card-top">
+          <span class="gradient-tag">${g.tag}</span>
+          <svg width="24" height="24" viewBox="0 0 106 106" aria-hidden="true">
+            <rect x="0" y="0" width="106" height="106" rx="22" fill="${g.light ? primaryHex : "rgba(255,255,255,0.2)"}"/>
+            <path fill="#FFFFFF" d="M72.32,35.83c2.56,3.65,4.2,9.31,4.2,14.06,0,9.68-6.94,18.44-14.06,18.44-6.39,0-10.59-7.12-10.23-12.05-1.46,6.39-6.21,13.88-13.88,13.88s-10.96-6.76-7.67-18.81l1.83-6.76h2.01c-1.46,8.95,1.46,12.24,6.94,12.24,8.22,0,11.87-7.67,13.88-14.06h1.83c-.55,7.85.55,12.24,9.13,12.78,0,0,5.3.37,6.76.55-1.83-3.29-4.75-7.31-7.49-10.41l4.93-9.86h1.83Z"/>
+          </svg>
+        </div>
+        <div class="gradient-meta">
+          <span class="gradient-name">${g.name}</span>
+          <span class="gradient-stops">${g.stops}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        const snippet = `background: ${g.css};`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet).catch(() => {});
+        }
+        showToast(`تم نسخ تدرّج "${g.name}"`);
+      });
+      gradientsGridEl.appendChild(card);
+    });
   }
 
   function applyCustomOverrides() {
@@ -306,6 +372,8 @@
       pickCanvas.value = activeCanvas;
       valCanvas.textContent = activeCanvas;
     }
+
+    renderGradients(activePrimary, activeSecondary, activeCanvas);
   }
 
   let toastTimer = null;

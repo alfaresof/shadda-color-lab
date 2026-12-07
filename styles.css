@@ -2465,3 +2465,92 @@ kbd {
   border-color: var(--border-strong);
   background: var(--surface-subtle);
 }
+
+/* ============ Component 10: Brand Color Gradients (3 Curated Gradients) ============ */
+.span-12 {
+  grid-column: span 12;
+}
+
+.gradients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .gradients-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gradient-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 164px;
+  padding: 16px;
+  border-radius: calc(var(--radius-card) - 6px);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: start;
+  font-family: var(--font-sans);
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.gradient-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.gradient-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gradient-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(27, 25, 28, 0.24);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.gradient-card.is-light-grad .gradient-tag {
+  background: rgba(255, 255, 255, 0.65);
+  color: #1b191c;
+  border-color: rgba(27, 25, 28, 0.14);
+}
+
+.gradient-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gradient-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gradient-stops {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.84);
+  direction: ltr;
+  text-align: right;
+}
+
+.gradient-card.is-light-grad .gradient-name {
+  color: #1b191c;
+}
+
+.gradient-card.is-light-grad .gradient-stops {
+  color: rgba(27, 25, 28, 0.72);
+}
