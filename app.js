@@ -166,10 +166,14 @@
     style: "acrylic",
     mode: "light",
     progress: 74,
+    lightStep: 700,
+    darkStep: 400,
     customPrimary: null,
     customSecondary: null,
     customCanvas: null,
   };
+
+  const SHADE_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 
   const headingEl = document.getElementById("palette-heading");
   const descEl = document.getElementById("palette-description");
@@ -182,6 +186,8 @@
   const progressFillEl = document.getElementById("progress-fill");
   const boostBtn = document.getElementById("boost-progress-btn");
   const gradientsGridEl = document.getElementById("gradients-grid");
+  const shadeScaleEl = document.getElementById("shade-scale");
+  const scaleModeSummaryEl = document.getElementById("scale-mode-summary");
 
   const pickPrimary = document.getElementById("pick-primary");
   const pickSecondary = document.getElementById("pick-secondary");
@@ -309,30 +315,116 @@
     });
   }
 
+  function mixHex(hexA, hexB, ratio) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    const lerp = (x, y) => Math.max(0, Math.min(255, Math.round(x + (y - x) * ratio)));
+    return (
+      "#" +
+      [lerp(a.r, b.r), lerp(a.g, b.g), lerp(a.b, b.b)]
+        .map((v) => v.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase()
+    );
+  }
+
+  // Generate 100–900 tonal ramp anchored so step 700 = exact base Burgundy hex
+  function buildShadeScale(baseHex) {
+    return {
+      100: mixHex(baseHex, "#FBF7F5", 0.84),
+      200: mixHex(baseHex, "#F8F1EE", 0.68),
+      300: mixHex(baseHex, "#F5E9E5", 0.48),
+      400: mixHex(baseHex, "#F2DFDA", 0.28),
+      500: mixHex(baseHex, "#EECECA", 0.16),
+      600: mixHex(baseHex, "#E8BFC0", 0.07),
+      700: baseHex.toUpperCase(),
+      800: mixHex(baseHex, "#12060A", 0.24),
+      900: mixHex(baseHex, "#0B0306", 0.46),
+    };
+  }
+
+  function getActiveStep() {
+    return state.mode === "dark" ? state.darkStep : state.lightStep;
+  }
+
+  function renderShadeScale(baseHex, scale) {
+    if (!shadeScaleEl) return;
+    const currentStep = getActiveStep();
+
+    if (scaleModeSummaryEl) {
+      scaleModeSummaryEl.innerHTML = `فاتح: <strong>${state.lightStep}</strong> · داكن: <strong>${state.darkStep}</strong>`;
+    }
+
+    shadeScaleEl.innerHTML = "";
+    SHADE_STEPS.forEach((step) => {
+      const hex = scale[step];
+      const isCurrent = step === currentStep;
+      const isLightPick = step === state.lightStep;
+      const isDarkPick = step === state.darkStep;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `shade-step-btn${isCurrent ? " is-current-mode" : ""}`;
+      btn.setAttribute("aria-pressed", String(isCurrent));
+      btn.title = `درجة ${step} (${hex}) — للوضع ${state.mode === "dark" ? "الداكن" : "الفاتح"}`;
+
+      let badgesHtml = "";
+      if (isLightPick || isDarkPick) {
+        badgesHtml = `<span class="shade-badges">${
+          isLightPick ? '<span class="shade-mode-pip is-light-pip" title="مختار للفاتح">ف</span>' : ""
+        }${
+          isDarkPick ? '<span class="shade-mode-pip is-dark-pip" title="مختار للداكن">د</span>' : ""
+        }</span>`;
+      }
+
+      btn.innerHTML = `
+        ${badgesHtml}
+        <span class="shade-swatch" style="background:${hex}"></span>
+        <span>${step}</span>
+      `;
+
+      btn.addEventListener("click", () => {
+        if (state.mode === "dark") {
+          state.darkStep = step;
+        } else {
+          state.lightStep = step;
+        }
+        syncControls();
+        showToast(
+          `تدرّج ${state.mode === "dark" ? "الداكن" : "الفاتح"}: ${step} (${hex})`
+        );
+      });
+
+      shadeScaleEl.appendChild(btn);
+    });
+  }
+
   function applyCustomOverrides() {
     clearCustomVars();
     const info = PALETTES[state.palette];
-    const basePrimary = (info.primaryHex || "#7A1F31").toUpperCase();
+    const basePrimary = (state.customPrimary || info.primaryHex || "#7A1F31").toUpperCase();
+    const scale = buildShadeScale(basePrimary);
+    const activeStep = getActiveStep();
+    const steppedPrimary = scale[activeStep] || basePrimary;
+
     const baseSecondary = (info.secondaryHex || "#FCC86C").toUpperCase();
     const baseCanvas = (state.mode === "dark" ? info.darkCanvas || "#1B191C" : info.lightCanvas || "#E8DED2").toUpperCase();
 
-    const activePrimary = (state.customPrimary || basePrimary).toUpperCase();
     const activeSecondary = (state.customSecondary || baseSecondary).toUpperCase();
     const activeCanvas = (state.customCanvas || baseCanvas).toUpperCase();
 
-    if (state.customPrimary) {
-      const rgb = hexToRgb(activePrimary);
-      const isLightPrimary = luminance(rgb) > 0.45;
-      html.style.setProperty("--logo-bg", activePrimary);
-      html.style.setProperty("--logo-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
-      html.style.setProperty("--primary", activePrimary);
-      html.style.setProperty("--primary-hover", shadeHex(activePrimary, state.mode === "dark" ? 18 : -18));
-      html.style.setProperty("--primary-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
-      if (state.mode === "light") {
-        html.style.setProperty("--accent", activePrimary);
-      }
-      html.style.setProperty("--ring", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.45)`);
+    // Always apply the active mode's chosen shade step (100-900)
+    const pRgb = hexToRgb(steppedPrimary);
+    const isLightPrimary = luminance(pRgb) > 0.42;
+    html.style.setProperty("--logo-bg", steppedPrimary);
+    html.style.setProperty("--logo-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
+    html.style.setProperty("--primary", steppedPrimary);
+    html.style.setProperty("--primary-hover", shadeHex(steppedPrimary, state.mode === "dark" ? 16 : -16));
+    html.style.setProperty("--primary-fg", isLightPrimary ? "#1B191C" : "#FFFFFF");
+    if (state.mode === "light") {
+      html.style.setProperty("--accent", isLightPrimary ? shadeHex(steppedPrimary, -45) : steppedPrimary);
     }
+    html.style.setProperty("--ring", `rgba(${pRgb.r}, ${pRgb.g}, ${pRgb.b}, 0.45)`);
 
     if (state.customSecondary) {
       const rgb = hexToRgb(activeSecondary);
@@ -361,8 +453,8 @@
     }
 
     if (pickPrimary) {
-      pickPrimary.value = activePrimary;
-      valPrimary.textContent = activePrimary;
+      pickPrimary.value = basePrimary;
+      valPrimary.textContent = steppedPrimary;
     }
     if (pickSecondary) {
       pickSecondary.value = activeSecondary;
@@ -373,7 +465,9 @@
       valCanvas.textContent = activeCanvas;
     }
 
-    renderGradients(activePrimary, activeSecondary, activeCanvas);
+    renderShadeScale(basePrimary, scale);
+    renderGradients(steppedPrimary, activeSecondary, activeCanvas);
+    return { steppedPrimary, activeSecondary, activeCanvas, activeStep };
   }
 
   let toastTimer = null;
@@ -387,9 +481,10 @@
     }, 1800);
   }
 
-  function renderTokens() {
+  function renderTokens(resolved) {
     const info = PALETTES[state.palette];
-    headingEl.textContent = info.heading;
+    const activeStep = resolved ? resolved.activeStep : getActiveStep();
+    headingEl.textContent = `${info.heading} · ${activeStep}`;
     descEl.textContent = info.desc;
 
     const styleLabels = {
@@ -399,14 +494,18 @@
     };
     const styleName = styleLabels[state.style] || "Normal (shadcn)";
     const modeName = state.mode === "dark" ? "داكن" : "فاتح";
-    styleLabelEl.textContent = `${styleName} · ${modeName}`;
+    styleLabelEl.textContent = `${styleName} · ${modeName} (${activeStep})`;
 
     tokenStripEl.innerHTML = "";
     info.tokens.forEach((t, idx) => {
       let hex = t.hex || t[state.mode];
-      if (idx === 0 && state.customPrimary) hex = state.customPrimary.toUpperCase();
-      if (idx === 1 && state.customSecondary) hex = state.customSecondary.toUpperCase();
-      if (idx === 2 && state.customCanvas) hex = state.customCanvas.toUpperCase();
+      let label = t.name;
+      if (idx === 0 && resolved) {
+        hex = resolved.steppedPrimary;
+        label = `${t.name} ${activeStep}`;
+      }
+      if (idx === 1 && resolved) hex = resolved.activeSecondary;
+      if (idx === 2 && resolved) hex = resolved.activeCanvas;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "token-chip";
@@ -414,7 +513,7 @@
       btn.innerHTML = `
         <span class="token-dot" style="background:${hex}"></span>
         <span class="token-info">
-          <span class="token-name">${t.name}</span>
+          <span class="token-name">${label}</span>
           <span class="token-hex">${hex}</span>
         </span>
       `;
@@ -451,8 +550,8 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    applyCustomOverrides();
-    renderTokens();
+    const resolved = applyCustomOverrides();
+    renderTokens(resolved);
   }
 
   // Palette buttons
@@ -471,22 +570,22 @@
   if (pickPrimary) {
     pickPrimary.addEventListener("input", (e) => {
       state.customPrimary = e.target.value.toUpperCase();
-      applyCustomOverrides();
-      renderTokens();
+      const resolved = applyCustomOverrides();
+      renderTokens(resolved);
     });
   }
   if (pickSecondary) {
     pickSecondary.addEventListener("input", (e) => {
       state.customSecondary = e.target.value.toUpperCase();
-      applyCustomOverrides();
-      renderTokens();
+      const resolved = applyCustomOverrides();
+      renderTokens(resolved);
     });
   }
   if (pickCanvas) {
     pickCanvas.addEventListener("input", (e) => {
       state.customCanvas = e.target.value.toUpperCase();
-      applyCustomOverrides();
-      renderTokens();
+      const resolved = applyCustomOverrides();
+      renderTokens(resolved);
     });
   }
   if (resetBtn) {
@@ -494,8 +593,10 @@
       state.customPrimary = null;
       state.customSecondary = null;
       state.customCanvas = null;
+      state.lightStep = 700;
+      state.darkStep = 400;
       syncControls();
-      showToast("تمت إعادة ضبط الألوان الافتراضية");
+      showToast("تمت إعادة ضبط الألوان والتدرجات الافتراضية");
     });
   }
 
