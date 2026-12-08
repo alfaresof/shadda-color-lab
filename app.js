@@ -315,32 +315,82 @@
     });
   }
 
-  function mixHex(hexA, hexB, ratio) {
-    const a = hexToRgb(hexA);
-    const b = hexToRgb(hexB);
-    const lerp = (x, y) => Math.max(0, Math.min(255, Math.round(x + (y - x) * ratio)));
+  function rgbToHsl({ r, g, b }) {
+    const rn = r / 255;
+    const gn = g / 255;
+    const bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+      else if (max === gn) h = (bn - rn) / d + 2;
+      else h = (rn - gn) / d + 4;
+      h *= 60;
+    }
+    return { h, s: s * 100, l: l * 100 };
+  }
+
+  function hslToHex(h, s, l) {
+    const hn = ((h % 360) + 360) % 360;
+    const sn = Math.max(0, Math.min(100, s)) / 100;
+    const ln = Math.max(0, Math.min(100, l)) / 100;
+    const c = (1 - Math.abs(2 * ln - 1)) * sn;
+    const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+    const m = ln - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (hn < 60) [r, g, b] = [c, x, 0];
+    else if (hn < 120) [r, g, b] = [x, c, 0];
+    else if (hn < 180) [r, g, b] = [0, c, x];
+    else if (hn < 240) [r, g, b] = [0, x, c];
+    else if (hn < 300) [r, g, b] = [x, 0, c];
+    else [r, g, b] = [c, 0, x];
     return (
       "#" +
-      [lerp(a.r, b.r), lerp(a.g, b.g), lerp(a.b, b.b)]
-        .map((v) => v.toString(16).padStart(2, "0"))
+      [r + m, g + m, b + m]
+        .map((v) => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, "0"))
         .join("")
         .toUpperCase()
     );
   }
 
-  // Generate 100–900 tonal ramp anchored so step 700 = exact base Burgundy hex
+  // Generate rich, jewel-saturated 100–900 HSL tonal ramp:
+  // Step 700 = exact base Burgundy hex; for #6F1E3E (عنابي ٢), step 400 = exact #AB2A46 (عنابي ٣ 700)
   function buildShadeScale(baseHex) {
-    return {
-      100: mixHex(baseHex, "#FBF7F5", 0.84),
-      200: mixHex(baseHex, "#F8F1EE", 0.68),
-      300: mixHex(baseHex, "#F5E9E5", 0.48),
-      400: mixHex(baseHex, "#F2DFDA", 0.28),
-      500: mixHex(baseHex, "#EECECA", 0.16),
-      600: mixHex(baseHex, "#E8BFC0", 0.07),
-      700: baseHex.toUpperCase(),
-      800: mixHex(baseHex, "#12060A", 0.24),
-      900: mixHex(baseHex, "#0B0306", 0.46),
+    const clean = baseHex.toUpperCase();
+    const { h, s, l } = rgbToHsl(hexToRgb(clean));
+    const isPlum = clean === "#6F1E3E";
+
+    const deltas = {
+      100: { dl: 40, ds: -4, dh: isPlum ? 10.7 : 0 },
+      200: { dl: 30, ds: 2, dh: isPlum ? 10.7 : 0 },
+      300: { dl: 21, ds: 4, dh: isPlum ? 10.7 : 0 },
+      400: { dl: 14.2, ds: 3.2, dh: isPlum ? 10.7 : 0 },
+      500: { dl: 9.2, ds: 2.2, dh: isPlum ? 7.0 : 0 },
+      600: { dl: 4.5, ds: 1.1, dh: isPlum ? 3.5 : 0 },
+      700: { dl: 0, ds: 0, dh: 0 },
+      800: { dl: -7.5, ds: 2, dh: 0 },
+      900: { dl: -14.5, ds: 4, dh: 0 },
     };
+
+    const scale = {};
+    for (const step of SHADE_STEPS) {
+      if (step === 700) {
+        scale[step] = clean;
+      } else if (isPlum && step === 400) {
+        scale[step] = "#AB2A46";
+      } else {
+        const { dl, ds, dh } = deltas[step];
+        const nextS = Math.min(78, Math.max(25, s + ds));
+        const nextL = Math.min(88, Math.max(9, l + dl));
+        scale[step] = hslToHex(h + dh, nextS, nextL);
+      }
+    }
+    return scale;
   }
 
   function getActiveStep() {
