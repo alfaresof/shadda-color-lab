@@ -2,88 +2,138 @@
   const html = document.documentElement;
 
   const PALETTES = {
+    original: {
+      heading: "الهوية الأصلية — بني ونحاسي",
+      primaryHex: "#824127",
+      secondaryHex: "#CE9567",
+      lightCanvas: "#EFE1D8",
+      darkCanvas: "#191A19",
+      desc: "الهوية الأصلية لشدّة: البني العميق (#824127) مع النحاسي الدافئ (#CE9567) فوق الخلفية الكريمية (#EFE1D8) أو الفحمية (#191A19).",
+      tokens: [
+        { name: "الشعار", hex: "#824127" },
+        { name: "النحاسي", hex: "#CE9567" },
+        { name: "الخلفية", light: "#EFE1D8", dark: "#191A19" },
+        { name: "النص", light: "#191A19", dark: "#EFE1D8" },
+      ],
+    },
     gold: {
       heading: "ذهبي — Gold",
+      primaryHex: "#FCC86C",
+      secondaryHex: "#FCC86C",
+      lightCanvas: "#F2F2F0",
+      darkCanvas: "#0B0B0C",
       desc: "تباين أبيض وأسود حاد مع لمسات مركّزة بالذهبي (#FCC86C) في الوضع الفاتح، وخلفية فحمية في الداكن.",
       tokens: [
         { name: "الشعار", hex: "#FCC86C" },
-        { name: "الرمز", hex: "#0A0A0A" },
+        { name: "الثانوي", hex: "#FCC86C" },
         { name: "الخلفية", light: "#F2F2F0", dark: "#0B0B0C" },
         { name: "الحبر", light: "#0A0A0A", dark: "#F4F4F5" },
       ],
     },
     crimson: {
       heading: "أحمر قرمزي — Crimson",
+      primaryHex: "#BA3727",
+      secondaryHex: "#BA3727",
+      lightCanvas: "#F2F2F0",
+      darkCanvas: "#0B0B0C",
       desc: "تباين أبيض وأسود حاد مع لمسات مركّزة بالأحمر القرمزي (#BA3727) في الوضع الفاتح، وخلفية فحمية في الداكن.",
       tokens: [
         { name: "الشعار", hex: "#BA3727" },
-        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الثانوي", hex: "#BA3727" },
         { name: "الخلفية", light: "#F2F2F0", dark: "#0B0B0C" },
         { name: "الحبر", light: "#0A0A0A", dark: "#F4F4F5" },
       ],
     },
     burgundy: {
       heading: "عنابي — Burgundy",
+      primaryHex: "#7A1F31",
+      secondaryHex: "#7A1F31",
+      lightCanvas: "#EFEFF1",
+      darkCanvas: "#0B0B0C",
       desc: "لون الشعار العنابي العميق (#7A1F31) على خلفية موحّدة لمقارنة مباشرة بين جميع الخيارات.",
       tokens: [
         { name: "الشعار", hex: "#7A1F31" },
-        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الثانوي", hex: "#7A1F31" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
     teal: {
       heading: "فيروزي — Turquoise",
+      primaryHex: "#32BFCA",
+      secondaryHex: "#32BFCA",
+      lightCanvas: "#EFEFF1",
+      darkCanvas: "#1F1F1F",
       desc: "لون الشعار الفيروزي المشرق (#32BFCA) مع خلفية رمادي جرافيت داكن (#1F1F1F) في الوضع الداكن.",
       tokens: [
         { name: "الشعار", hex: "#32BFCA" },
-        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الثانوي", hex: "#32BFCA" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#1F1F1F" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
     terracotta: {
       heading: "برتقالي طيني — Terracotta",
+      primaryHex: "#C56930",
+      secondaryHex: "#C56930",
+      lightCanvas: "#F2F2F0",
+      darkCanvas: "#0B0B0C",
       desc: "تباين أبيض وأسود حاد مع لمسات مركّزة بالبرتقالي الطيني (#C56930) في الوضع الفاتح، وخلفية فحمية في الداكن.",
       tokens: [
         { name: "الشعار", hex: "#C56930" },
-        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الثانوي", hex: "#C56930" },
         { name: "الخلفية", light: "#F2F2F0", dark: "#0B0B0C" },
         { name: "الحبر", light: "#0A0A0A", dark: "#F4F4F5" },
       ],
     },
     lavender: {
       heading: "خزامى — Saudi Lavender",
+      primaryHex: "#9767D2",
+      secondaryHex: "#9767D2",
+      lightCanvas: "#EFEFF1",
+      darkCanvas: "#0B0B0C",
       desc: "لون الخزامى السعودي المستوحى من سجاد المراسم الملكية وصحاري المملكة في الربيع (#9767D2).",
       tokens: [
         { name: "الشعار", hex: "#9767D2" },
-        { name: "الرمز", hex: "#FFFFFF" },
+        { name: "الثانوي", hex: "#9767D2" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#0B0B0C" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
     pantone: {
       heading: "بانتون ٢٧ — Aqua Splash",
+      primaryHex: "#85CED1",
+      secondaryHex: "#85CED1",
+      lightCanvas: "#EFEFF1",
+      darkCanvas: "#1F1F1F",
       desc: "لون السنة الرسمي من Pantone لعام ٢٠٢٧ (PANTONE 14-4812 Aqua Splash — #85CED1) مع خلفية #1F1F1F في الوضع الداكن.",
       tokens: [
         { name: "الشعار", hex: "#85CED1" },
-        { name: "الرمز", light: "#0B0B0C", dark: "#1F1F1F" },
+        { name: "الثانوي", hex: "#85CED1" },
         { name: "الخلفية", light: "#EFEFF1", dark: "#1F1F1F" },
         { name: "النص", light: "#09090B", dark: "#F4F4F5" },
       ],
     },
     "pantone-cloud": {
       heading: "بانتون ٢٧ سحابي — Cloud & Sea",
+      primaryHex: "#85CED1",
+      secondaryHex: "#85CED1",
+      lightCanvas: "#F0EEE9",
+      darkCanvas: "#1F1F1F",
       desc: "مزيج بين السحاب والبحر: لون بانتون ٢٠٢٧ (Aqua Splash #85CED1) فوق خلفية بانتون ٢٠٢٦ (Cloud Dancer #F0EEE9).",
       tokens: [
         { name: "البحر (٢٧)", hex: "#85CED1" },
-        { name: "الرمز", hex: "#0F2426" },
+        { name: "الثانوي", hex: "#85CED1" },
         { name: "السحاب (٢٦)", light: "#F0EEE9", dark: "#1F1F1F" },
         { name: "النص", light: "#122426", dark: "#F0EEE9" },
       ],
     },
     "burgundy-gold": {
       heading: "عنابي ذهبي — Burgundy & Gold",
+      primaryHex: "#7A1F31",
+      secondaryHex: "#FCC86C",
+      lightCanvas: "#F4F1EE",
+      darkCanvas: "#0B0B0C",
       desc: "العنابي (#7A1F31) للشعار والأزرار الرئيسية مع الذهبي (#FCC86C) كلون ثانوي للأزرار المساندة والشارات والمؤشرات.",
       tokens: [
         { name: "الشعار", hex: "#7A1F31" },
@@ -94,6 +144,10 @@
     },
     "gold-burgundy": {
       heading: "ذهبي عنابي — Gold & Burgundy",
+      primaryHex: "#FCC86C",
+      secondaryHex: "#7A1F31",
+      lightCanvas: "#F4F1EE",
+      darkCanvas: "#0B0B0C",
       desc: "الذهبي (#FCC86C) للشعار والأزرار الرئيسية مع العنابي (#7A1F31) كلون ثانوي للأزرار المساندة والشارات والمؤشرات.",
       tokens: [
         { name: "الشعار", hex: "#FCC86C" },
@@ -162,7 +216,7 @@
   };
 
   const state = {
-    palette: "burgundy-classic",
+    palette: "burgundy-plum",
     style: "acrylic",
     mode: "light",
     progress: 74,
@@ -188,6 +242,8 @@
   const gradientsGridEl = document.getElementById("gradients-grid");
   const shadeScaleEl = document.getElementById("shade-scale");
   const scaleModeSummaryEl = document.getElementById("scale-mode-summary");
+  const bentoPosterEl = document.getElementById("shadda-bento-poster");
+  const bentoActiveLabelEl = document.getElementById("bento-active-label");
 
   const pickPrimary = document.getElementById("pick-primary");
   const pickSecondary = document.getElementById("pick-secondary");
@@ -378,11 +434,18 @@
     };
 
     const scale = {};
+    const isLightBase = l > 58;
     for (const step of SHADE_STEPS) {
       if (step === 700) {
         scale[step] = clean;
       } else if (isPlum && step === 400) {
         scale[step] = "#AB2A46";
+      } else if (isLightBase) {
+        // Keep already-bright hues (Gold, Aqua Splash) vibrant instead of washing out to white
+        const lightMap = { 100: 18, 200: 12, 300: 6, 400: 0, 500: -6, 600: -12, 800: -18, 900: -28 };
+        const dl = lightMap[step] ?? 0;
+        const nextL = Math.min(90, Math.max(18, l + dl));
+        scale[step] = dl === 0 ? clean : hslToHex(h, Math.min(88, Math.max(30, s + (dl < 0 ? 4 : -4))), nextL);
       } else {
         const { dl, ds, dh } = deltas[step];
         const nextS = Math.min(78, Math.max(25, s + ds));
@@ -447,6 +510,65 @@
 
       shadeScaleEl.appendChild(btn);
     });
+  }
+
+  function syncBentoPoster(info, scale, activeSecondary, activeCanvas) {
+    if (!bentoPosterEl) return;
+    const lightPrimary = scale[state.lightStep] || info.primaryHex || "#6F1E3E";
+    const darkPrimary = scale[state.darkStep] || lightPrimary;
+    const deepPrimary = scale[800] || shadeHex(lightPrimary, -24);
+
+    const lpRgb = hexToRgb(lightPrimary);
+    const dpRgb = hexToRgb(darkPrimary);
+    const secRgb = hexToRgb(activeSecondary);
+
+    const isLightLP = luminance(lpRgb) > 0.42;
+    const isLightDP = luminance(dpRgb) > 0.42;
+    const isLightSec = luminance(secRgb) > 0.42;
+
+    const lightCanvas = (state.mode === "light" && state.customCanvas) ? activeCanvas : (info.lightCanvas || "#E8DED2");
+    const darkCanvas = (state.mode === "dark" && state.customCanvas) ? activeCanvas : (info.darkCanvas || "#1B191C");
+    const lightCard = shadeHex(lightCanvas, 13);
+    const darkSurface = shadeHex(darkCanvas, 12);
+
+    const statHex = isLightLP ? shadeHex(lightPrimary, -52) : lightPrimary;
+    const accentOnDark = luminance(secRgb) > 0.22 ? activeSecondary : darkPrimary;
+    const isDualGoldBurgundy = state.palette === "gold-burgundy";
+
+    const vars = {
+      "--bp-canvas": lightCanvas,
+      "--bp-light-card": lightCard,
+      "--bp-dark-card": darkCanvas,
+      "--bp-dark-surface": darkSurface,
+      "--bp-dark-text": "#F3ECE4",
+      "--bp-dark-muted": "#9B9188",
+      "--bp-ink": darkCanvas,
+      "--bp-ink-muted": "#5C5356",
+      "--bp-primary": lightPrimary,
+      "--bp-primary-deep": deepPrimary,
+      "--bp-primary-fg": isLightLP ? "#1B191C" : "#FFFFFF",
+      "--bp-primary-dark": darkPrimary,
+      "--bp-primary-dark-fg": isLightDP ? "#1B191C" : "#FFFFFF",
+      "--bp-accent-tile": activeSecondary,
+      "--bp-accent-tile-fg": isLightSec ? "#1B191C" : "#FFFFFF",
+      "--bp-accent-tile-sub": isLightSec ? "rgba(27,25,28,0.78)" : "rgba(255,255,255,0.84)",
+      "--bp-accent-on-dark": isDualGoldBurgundy ? "#FCC86C" : accentOnDark,
+      "--bp-stat": isDualGoldBurgundy ? activeSecondary : statHex,
+      "--bp-pill-bg": `rgba(${lpRgb.r}, ${lpRgb.g}, ${lpRgb.b}, 0.12)`,
+      "--bp-pill-fg": isDualGoldBurgundy ? activeSecondary : statHex,
+      "--bp-bar-bg": shadeHex(lightCanvas, -10),
+      "--bp-glow-1": `rgba(${secRgb.r}, ${secRgb.g}, ${secRgb.b}, 0.28)`,
+      "--bp-glow-2": `rgba(${lpRgb.r}, ${lpRgb.g}, ${lpRgb.b}, 0.14)`,
+      "--bp-hero-glow": `rgba(${dpRgb.r}, ${dpRgb.g}, ${dpRgb.b}, 0.36)`,
+      "--bp-light-logo-bg": lightPrimary,
+      "--bp-light-logo-fg": isLightLP ? "#1B191C" : "#FFFFFF",
+      "--bp-phone-frame-bg": `linear-gradient(155deg, ${lightPrimary} 0%, ${deepPrimary} 100%)`,
+    };
+
+    Object.entries(vars).forEach(([k, v]) => bentoPosterEl.style.setProperty(k, v));
+    if (bentoActiveLabelEl) {
+      bentoActiveLabelEl.textContent = `${info.heading} · فاتح ${lightPrimary} / داكن ${darkPrimary} / ثانوي ${activeSecondary}`;
+    }
   }
 
   function applyCustomOverrides() {
@@ -517,6 +639,7 @@
 
     renderShadeScale(basePrimary, scale);
     renderGradients(steppedPrimary, activeSecondary, activeCanvas);
+    syncBentoPoster(info, scale, activeSecondary, activeCanvas);
     return { steppedPrimary, activeSecondary, activeCanvas, activeStep };
   }
 
@@ -609,6 +732,8 @@
     btn.addEventListener("click", () => {
       state.palette = btn.getAttribute("data-set-palette");
       state.customPrimary = null;
+      state.customSecondary = null;
+      state.customCanvas = null;
       if (state.palette === "pantone-cloud") {
         state.mode = "light";
       }
