@@ -198,6 +198,20 @@
         { name: "النص", light: "#1B191C", dark: "#F3ECE4" },
       ],
     },
+    naqua: {
+      heading: "نقوة — Naqua Emerald",
+      primaryHex: "#00623A",
+      secondaryHex: "#3ECF8E",
+      lightCanvas: "#F2F5F3",
+      darkCanvas: "#141414",
+      desc: "هوية نقوة (trynaqua.com): الأخضر الزمردي العميق (#00623A) للأزرار والشعار مع الأخضر المضيء (#3ECF8E) للأيقونات واللمسات فوق خلفية كربونية داكنة (#141414) أو فاتحة (#F2F5F3).",
+      tokens: [
+        { name: "الأساسي", hex: "#00623A" },
+        { name: "الزمردي", hex: "#3ECF8E" },
+        { name: "الخلفية", light: "#F2F5F3", dark: "#141414" },
+        { name: "النص", light: "#111815", dark: "#FAFAFA" },
+      ],
+    },
   };
 
   const TAB_CONTENT = {
@@ -415,9 +429,23 @@
   }
 
   // Generate rich, jewel-saturated 100–900 HSL tonal ramp:
-  // Step 700 = exact base Burgundy hex; for #6F1E3E (عنابي ٢), step 400 = exact #AB2A46 (عنابي ٣ 700)
+  // Step 700 = exact base hex; for #6F1E3E (عنابي ٢), step 400 = exact #AB2A46 (عنابي ٣ 700)
+  // For #00623A (نقوة), preserve exact trynaqua.com stops: 400=#3ECF8E, 700=#00623A, 800=#005234
   function buildShadeScale(baseHex) {
     const clean = baseHex.toUpperCase();
+    if (clean === "#00623A") {
+      return {
+        100: "#C7F5DF",
+        200: "#96EAC3",
+        300: "#67DDA7",
+        400: "#3ECF8E",
+        500: "#1FA96E",
+        600: "#0E8553",
+        700: "#00623A",
+        800: "#005234",
+        900: "#003B23",
+      };
+    }
     const { h, s, l } = rgbToHsl(hexToRgb(clean));
     const isPlum = clean === "#6F1E3E";
 

@@ -2735,6 +2735,61 @@ kbd {
   --secondary-soft-border: rgba(206, 149, 103, 0.36);
 }
 
+/* ============ Naqua Palette (trynaqua.com — Emerald Green & Carbon) ============ */
+[data-palette="naqua"][data-mode="light"] {
+  --canvas: #f2f5f3;
+  --surface: #ffffff;
+  --surface-subtle: #e5ede8;
+  --surface-hover: #d8e5dd;
+  --border: rgba(0, 98, 58, 0.14);
+  --border-strong: rgba(0, 98, 58, 0.32);
+  --fg: #111815;
+  --fg-secondary: #2e4038;
+  --fg-muted: #5a6e65;
+  --wordmark-ink: #111815;
+  --logo-bg: #00623a;
+  --logo-fg: #ffffff;
+  --primary: #00623a;
+  --primary-hover: #005234;
+  --primary-fg: #ffffff;
+  --secondary: #3ecf8e;
+  --secondary-hover: #2eb87a;
+  --secondary-fg: #0b1a13;
+  --accent: #00623a;
+  --primary-soft: rgba(0, 98, 58, 0.1);
+  --primary-soft-border: rgba(0, 98, 58, 0.28);
+  --secondary-soft: rgba(62, 207, 142, 0.2);
+  --secondary-soft-border: rgba(62, 207, 142, 0.45);
+  --ring: rgba(62, 207, 142, 0.45);
+}
+
+[data-palette="naqua"][data-mode="dark"] {
+  --canvas: #141414;
+  --surface: #1b1b1b;
+  --surface-subtle: #242424;
+  --surface-hover: #2d2d2d;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(62, 207, 142, 0.32);
+  --fg: #fafafa;
+  --fg-secondary: rgba(255, 255, 255, 0.8);
+  --fg-muted: #a3a3a3;
+  --wordmark-ink: #ffffff;
+  --logo-bg: #00623a;
+  --logo-fg: #ffffff;
+  --primary: #3ecf8e;
+  --primary-hover: #53da9e;
+  --primary-fg: #0b1a13;
+  --secondary: #3ecf8e;
+  --secondary-hover: #53da9e;
+  --secondary-fg: #0b1a13;
+  --accent: #3ecf8e;
+  --primary-soft: rgba(62, 207, 142, 0.14);
+  --primary-soft-border: rgba(62, 207, 142, 0.32);
+  --secondary-soft: rgba(62, 207, 142, 0.16);
+  --secondary-soft-border: rgba(62, 207, 142, 0.34);
+  --ring: rgba(62, 207, 142, 0.5);
+}
+
 /* ============ Component 11: Live Interactive Bento Grid Poster ============ */
 .bento-stage-wrap {
   display: flex;
