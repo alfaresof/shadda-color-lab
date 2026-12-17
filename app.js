@@ -727,12 +727,13 @@
       tokenStripEl.appendChild(btn);
     });
 
+    const querySuffix = state.customPrimary
+      ? `?color=${encodeURIComponent(state.customPrimary.replace("#", ""))}`
+      : `?theme=${encodeURIComponent(state.palette)}`;
     const seaLink = document.getElementById("open-sea-preview");
-    if (seaLink) {
-      seaLink.href = state.customPrimary
-        ? `./sea/?color=${encodeURIComponent(state.customPrimary.replace("#", ""))}`
-        : `./sea/?theme=${encodeURIComponent(state.palette)}`;
-    }
+    if (seaLink) seaLink.href = `./sea/${querySuffix}`;
+    const dashLink = document.getElementById("open-dash-preview");
+    if (dashLink) dashLink.href = `./dashboard/${querySuffix}`;
   }
 
   function syncControls() {

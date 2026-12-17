@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mode="dark" data-theme="sea">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سحابة شدّة — لوحة التحكم</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== Vercel-Style Two-Tier Sticky Header ==================== -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-cluster">
+        <!-- Official Plain Shadda Mark (ّ) -->
+        <a class="brand-mark-link" id="dash-home-link" href="../sea/" title="العودة إلى صفحة الدخول">
+          <svg class="shadda-icon-mark" viewBox="605 270 62 56" aria-label="شدّة">
+            <path d="m 655.85,280.47 c 2.56,3.65 4.2,9.31 4.2,14.06 0,9.68 -6.94,18.44 -14.06,18.44 -6.39,0 -10.59,-7.12 -10.23,-12.05 -1.46,6.39 -6.21,13.88 -13.88,13.88 -7.67,0 -10.96,-6.76 -7.67,-18.81 l 1.83,-6.76 h 2.01 c -1.46,8.95 1.46,12.24 6.94,12.24 8.22,0 11.87,-7.67 13.88,-14.06 h 1.83 c -0.55,7.85 0.55,12.24 9.13,12.78 0,0 5.3,0.37 6.76,0.55 -1.83,-3.29 -4.75,-7.31 -7.49,-10.41 l 4.93,-9.86 h 1.83 z" />
+          </svg>
+        </a>
+
+        <span class="slash-sep" aria-hidden="true">/</span>
+
+        <div class="team-pill">
+          <span class="team-avatar" aria-hidden="true">ش</span>
+          <span class="team-name">سحابة شدّة</span>
+          <span class="plan-badge">Pro</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="nav-ghost-btn" id="link-auth" href="../sea/">صفحة الدخول</a>
+        <a class="nav-ghost-btn" id="link-lab" href="../">مختبر الألوان</a>
+
+        <button type="button" class="icon-btn" id="mode-toggle" title="تبديل الوضع الداكن / الفاتح" aria-label="تبديل الوضع">
+          <svg id="mode-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="mode-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn notif-btn" id="notif-btn" title="الإشعارات" aria-label="الإشعارات">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+
+        <div class="user-avatar" title="محمد فرحات">مف</div>
+      </div>
+    </div>
+
+    <!-- Tier 2: Signature Vercel Underline Tabs -->
+    <nav class="subnav" aria-label="أقسام لوحة التحكم">
+      <div class="subnav-inner" role="tablist">
+        <button type="button" class="subnav-tab is-active" data-tab="overview" role="tab" aria-selected="true">نظرة عامة</button>
+        <button type="button" class="subnav-tab" data-tab="deployments" role="tab" aria-selected="false">عمليات النشر</button>
+        <button type="button" class="subnav-tab" data-tab="analytics" role="tab" aria-selected="false">التحليلات</button>
+        <button type="button" class="subnav-tab" data-tab="domains" role="tab" aria-selected="false">النطاقات</button>
+        <button type="button" class="subnav-tab" data-tab="settings" role="tab" aria-selected="false">الإعدادات</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== Main Vercel Workspace Canvas ==================== -->
+  <main class="workspace">
+    <!-- TAB 1: Overview (Projects Grid + KPI Strip) -->
+    <section class="tab-view is-active" id="view-overview" role="tabpanel">
+      <!-- Toolbar: Search + View Switch + New Project CTA -->
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="search" id="project-search" placeholder="ابحث في المشاريع والنطاقات..." aria-label="بحث في المشاريع" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="view-toggle" role="group" aria-label="طريقة العرض">
+            <button type="button" class="vt-btn is-active" data-layout="grid" title="عرض شبكي">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+            </button>
+            <button type="button" class="vt-btn" data-layout="list" title="عرض قائمة">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></svg>
+            </button>
+          </div>
+
+          <button type="button" class="primary-cta" id="open-new-modal">
+            <span>+ مشروع جديد</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Usage / Edge KPI Strip -->
+      <div class="kpi-strip">
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">الطلبات الطرفية (٢٤ ساعة)</span>
+            <span class="kpi-delta">+14.2%</span>
+          </div>
+          <div class="kpi-body">
+            <strong class="kpi-val">1.48M</strong>
+            <svg class="sparkline" viewBox="0 0 88 26" aria-hidden="true">
+              <polyline points="2,22 14,18 26,20 38,12 50,14 62,7 74,9 86,3" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">زمن الاستجابة (Edge)</span>
+            <span class="kpi-chip">riyadh-1</span>
+          </div>
+          <div class="kpi-body">
+            <strong class="kpi-val">22ms</strong>
+            <svg class="sparkline" viewBox="0 0 88 26" aria-hidden="true">
+              <polyline points="2,14 16,13 30,15 44,11 58,12 72,9 86,10" />
+            </svg>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">نسبة التوافر</span>
+            <span class="kpi-dot-ok">مستقر</span>
+          </div>
+          <div class="kpi-body">
+            <strong class="kpi-val">99.99%</strong>
+            <div class="uptime-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">حجم البيانات المنقولة</span>
+            <span class="kpi-chip">62% من الباقة</span>
+          </div>
+          <div class="kpi-body">
+            <strong class="kpi-val">312 GB</strong>
+            <div class="usage-track" aria-hidden="true"><div class="usage-fill" style="width:62%"></div></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Vercel-Style Projects Grid -->
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- TAB 2: Deployments Table -->
+    <section class="tab-view" id="view-deployments" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>عمليات النشر الأخيرة</h2>
+          <p>سجل جميع التحديثات المنشورة على بيئات الإنتاج والمعاينة في شبكة شدّة.</p>
+        </div>
+        <button type="button" class="primary-cta" id="trigger-deploy-btn">نشر تحديث جديد</button>
+      </div>
+
+      <div class="table-card">
+        <div class="deploy-list" id="deploy-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Analytics -->
+    <section class="tab-view" id="view-analytics" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>تحليلات الأداء والزيارات</h2>
+          <p>مراقبة مباشرة للزوار والسرعة عبر نقاط التوزيع السحابية.</p>
+        </div>
+        <span class="kpi-chip">آخر ٧ أيام</span>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="panel-card chart-card">
+          <div class="panel-head">
+            <h3>الزيارات النشطة</h3>
+            <strong class="accent-num">284,910</strong>
+          </div>
+          <svg class="big-chart" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="مخطط الزيارات">
+            <defs>
+              <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <g class="grid-lines">
+              <line x1="0" y1="36" x2="600" y2="36" />
+              <line x1="0" y1="78" x2="600" y2="78" />
+              <line x1="0" y1="120" x2="600" y2="120" />
+              <line x1="0" y1="162" x2="600" y2="162" />
+            </g>
+            <path d="M0,148 C65,134 110,122 170,104 C230,86 280,114 345,74 C410,36 470,58 530,32 C565,18 585,24 600,16 L600,180 L0,180 Z" fill="url(#area-grad)" />
+            <path d="M0,148 C65,134 110,122 170,104 C230,86 280,114 345,74 C410,36 470,58 530,32 C565,18 585,24 600,16" fill="none" stroke="var(--accent)" stroke-width="2.6" />
+          </svg>
+        </article>
+
+        <article class="panel-card regions-card">
+          <div class="panel-head">
+            <h3>توزيع المناطق</h3>
+            <span class="muted">Edge Nodes</span>
+          </div>
+          <div class="region-list">
+            <div class="region-row"><span>الرياض (ruh1)</span><div class="rbar"><i style="width:68%"></i></div><strong>68%</strong></div>
+            <div class="region-row"><span>جدة (jed1)</span><div class="rbar"><i style="width:18%"></i></div><strong>18%</strong></div>
+            <div class="region-row"><span>دبي (dxb1)</span><div class="rbar"><i style="width:9%"></i></div><strong>9%</strong></div>
+            <div class="region-row"><span>فرانكفورت (fra1)</span><div class="rbar"><i style="width:5%"></i></div><strong>5%</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: Domains -->
+    <section class="tab-view" id="view-domains" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>النطاقات المخصصة</h2>
+          <p>إدارة نطاقات شدّة وشهادات SSL التلقائية.</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="domain-row">
+          <div><strong>shadda.sa</strong><span class="muted">الإنتاج الرئيسي · shadda-web</span></div>
+          <span class="status-pill ready">SSL مفعّل</span>
+        </div>
+        <div class="domain-row">
+          <div><strong>api.shadda.sa</strong><span class="muted">بوابة الواجهة البرمجية · shadda-api</span></div>
+          <span class="status-pill ready">SSL مفعّل</span>
+        </div>
+        <div class="domain-row">
+          <div><strong>cloud.shadda.sa</strong><span class="muted">سحابة شدّة · sahabat-cdn</span></div>
+          <span class="status-pill ready">SSL مفعّل</span>
+        </div>
+        <div class="domain-row">
+          <div><strong>docs.shadda.sa</strong><span class="muted">التوثيق التقني · shadda-docs</span></div>
+          <span class="status-pill ready">SSL مفعّل</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Settings -->
+    <section class="tab-view" id="view-settings" role="tabpanel">
+      <div class="section-head">
+        <div>
+          <h2>إعدادات مساحة العمل</h2>
+          <p>تخصيص اسم الفريق والمنطقة الافتراضية للنشر.</p>
+        </div>
+      </div>
+
+      <div class="settings-stack">
+        <article class="panel-card setting-box">
+          <h3>اسم مساحة العمل</h3>
+          <p class="muted">يظهر هذا الاسم في الشريط العلوي وروابط المعاينة.</p>
+          <div class="setting-row">
+            <input type="text" class="vercel-input" value="سحابة شدّة" aria-label="اسم مساحة العمل" />
+            <button type="button" class="primary-cta" id="save-settings-btn">حفظ</button>
+          </div>
+        </article>
+
+        <article class="panel-card setting-box">
+          <h3>المنطقة الافتراضية</h3>
+          <p class="muted">أقرب مركز بيانات لتقليل زمن الاستجابة للمستخدمين.</p>
+          <div class="setting-row">
+            <input type="text" class="vercel-input" value="الرياض — riyadh-1 (المملكة العربية السعودية)" readonly aria-label="المنطقة الافتراضية" />
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== New Project Modal ==================== -->
+  <div class="modal-backdrop" id="new-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h3 id="modal-title">إنشاء مشروع جديد</h3>
+        <button type="button" class="icon-btn" id="close-new-modal" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="new-project-form" class="modal-form">
+        <label class="modal-label">
+          <span>اسم المشروع</span>
+          <input type="text" id="new-proj-name" class="vercel-input" placeholder="مثال: shadda-store" required />
+        </label>
+        <label class="modal-label">
+          <span>النطاق</span>
+          <input type="text" id="new-proj-domain" class="vercel-input" placeholder="store.shadda.sa" />
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="nav-ghost-btn" id="cancel-new-modal">إلغاء</button>
+          <button type="submit" class="primary-cta">نشر المشروع</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== Floating Multi-Color Shadda Preview Bar ==================== -->
+  <aside class="color-bar-wrap" aria-label="معاينة ألوان شدّة">
+    <div class="color-bar">
+      <button type="button" class="swatch is-active" data-theme="sea" title="بحري فيروزي (#32BFCA)" style="--sw:#32BFCA"></button>
+      <button type="button" class="swatch" data-theme="pantone" title="بانتون ٢٧ (#85CED1)" style="--sw:#85CED1"></button>
+      <button type="button" class="swatch" data-theme="burgundy-classic" title="عنابي ١ (#7A1F31)" style="--sw:#7A1F31"></button>
+      <button type="button" class="swatch" data-theme="burgundy-plum" title="عنابي ٢ (#6F1E3E)" style="--sw:#6F1E3E"></button>
+      <button type="button" class="swatch" data-theme="burgundy-vivid" title="عنابي ٣ (#AB2A46)" style="--sw:#AB2A46"></button>
+      <button type="button" class="swatch" data-theme="naqua" title="نقوة زمردي (#00623A)" style="--sw:#00623A"></button>
+      <button type="button" class="swatch" data-theme="original" title="الأصلية (#824127)" style="--sw:#824127"></button>
+      <button type="button" class="swatch" data-theme="gold" title="ذهبي (#FCC86C)" style="--sw:#FCC86C"></button>
+      <button type="button" class="swatch" data-theme="lavender" title="خزامى (#9767D2)" style="--sw:#9767D2"></button>
+
+      <span class="bar-sep" aria-hidden="true"></span>
+
+      <label class="custom-swatch" for="dash-custom-color" title="اختر لوناً مخصصاً">
+        <span class="custom-plus">+</span>
+      </label>
+      <input type="color" id="dash-custom-color" class="sr-color-input" value="#32BFCA" aria-label="اختيار لون مخصص" />
+
+      <span class="active-theme-name" id="dash-theme-name">بحري فيروزي</span>
+    </div>
+  </aside>
+
+  <script defer src="dashboard.js"></script>
+</body>
+</html>

@@ -13,8 +13,16 @@
   const bCtx = bloomCanvas.getContext('2d');
   const stage = document.getElementById('stage');
 
-  const signupForm = document.getElementById('signup-form');
+  const authForm = document.getElementById('auth-form');
+  const nameInput = document.getElementById('name-input');
   const emailInput = document.getElementById('email-input');
+  const passwordInput = document.getElementById('password-input');
+  const submitBtn = document.getElementById('submit-btn');
+  const togglePassBtn = document.getElementById('toggle-pass');
+  const forgotBtn = document.getElementById('forgot-btn');
+  const authTabs = Array.from(document.querySelectorAll('[data-auth-tab]'));
+  const oauthBtns = Array.from(document.querySelectorAll('[data-oauth]'));
+  const openDashLink = document.getElementById('open-dashboard-link');
   const formStatus = document.getElementById('form-status');
   const swatchBtns = Array.from(document.querySelectorAll('.swatch[data-theme]'));
   const customColorInput = document.getElementById('custom-color-input');
@@ -470,6 +478,14 @@
     swatchBtns.forEach((btn) => {
       btn.classList.toggle('is-active', !isCustom && btn.dataset.theme === state.themeKey);
     });
+
+    if (openDashLink) {
+      const base = openDashLink.getAttribute('data-base') || openDashLink.getAttribute('href').split('?')[0];
+      openDashLink.setAttribute('data-base', base);
+      openDashLink.href = isCustom
+        ? `${base}?color=${encodeURIComponent(theme.accent.replace('#', ''))}`
+        : `${base}?theme=${encodeURIComponent(state.themeKey)}`;
+    }
 
     if (state.backdropCache) {
       buildBackdropCache();
@@ -1718,36 +1734,115 @@
   }
 
   // =========================================================================
-  // Interactions: Email Form, Theme Swatches, Custom Color & Tap-on-Water
+  // Interactions: Login / Signup Tabs, Auth Form, Theme Swatches & Tap-on-Water
   // =========================================================================
   let statusTimer = null;
+  let authMode = 'login';
 
-  function showStatus(msg, isError = false) {
-    formStatus.textContent = msg;
+  function getDashboardHref() {
+    if (openDashLink) return openDashLink.href;
+    return './dashboard/';
+  }
+
+  function showStatus(htmlContent, isError = false, keepLonger = false) {
+    formStatus.innerHTML = htmlContent;
     formStatus.classList.toggle('error', isError);
     formStatus.classList.add('visible');
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => {
       formStatus.classList.remove('visible');
-    }, 4500);
+    }, keepLonger ? 7000 : 4200);
   }
 
-  signupForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = emailInput.value.trim();
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    if (!valid) {
-      showStatus('يرجى إدخال بريد إلكتروني صحيح', true);
-      emailInput.focus();
-      return;
+  function setAuthMode(mode) {
+    authMode = mode === 'signup' ? 'signup' : 'login';
+    document.body.setAttribute('data-auth-mode', authMode);
+    authTabs.forEach((tab) => {
+      const active = tab.dataset.authTab === authMode;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    if (submitBtn) {
+      submitBtn.textContent = authMode === 'signup' ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
     }
+    if (passwordInput) {
+      passwordInput.setAttribute('autocomplete', authMode === 'signup' ? 'new-password' : 'current-password');
+    }
+    formStatus.classList.remove('visible');
+  }
 
-    emailInput.value = '';
-    showStatus('تم تسجيلك بنجاح — أهلاً بك في شدّة');
-    state.loopTimer = 0;
-    launchSkippingStone();
+  authTabs.forEach((tab) => {
+    tab.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAuthMode(tab.dataset.authTab);
+    });
   });
+
+  if (togglePassBtn && passwordInput) {
+    togglePassBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const hidden = passwordInput.type === 'password';
+      passwordInput.type = hidden ? 'text' : 'password';
+    });
+  }
+
+  if (forgotBtn) {
+    forgotBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showStatus('أدخل بريدك الإلكتروني وسنرسل رابط الاستعادة');
+      if (emailInput) emailInput.focus();
+    });
+  }
+
+  oauthBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const provider = btn.dataset.oauth;
+      state.loopTimer = 0;
+      launchSkippingStone();
+      showStatus(
+        `<span>تم التحقق عبر ${provider} —</span> <a class="status-dash-link" href="${getDashboardHref()}">فتح لوحة التحكم ←</a>`,
+        false,
+        true
+      );
+    });
+  });
+
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = nameInput ? nameInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const pass = passwordInput ? passwordInput.value : '';
+
+      if (authMode === 'signup' && name.length < 2) {
+        showStatus('يرجى إدخال الاسم الكامل', true);
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus('يرجى إدخال بريد إلكتروني صحيح', true);
+        if (emailInput) emailInput.focus();
+        return;
+      }
+
+      if (pass.length < 6) {
+        showStatus('كلمة المرور يجب أن تكون ٦ أحرف على الأقل', true);
+        if (passwordInput) passwordInput.focus();
+        return;
+      }
+
+      state.loopTimer = 0;
+      launchSkippingStone();
+      const welcome = authMode === 'signup' ? `أهلاً ${name}!` : 'تم تسجيل دخولك بنجاح —';
+      showStatus(
+        `<span>${welcome}</span> <a class="status-dash-link" href="${getDashboardHref()}">فتح لوحة التحكم ←</a>`,
+        false,
+        true
+      );
+    });
+  }
 
   swatchBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -1764,7 +1859,7 @@
   }
 
   stage.addEventListener('click', (e) => {
-    if (e.target.closest('.signup-form') || e.target.closest('.color-bar-wrap')) return;
+    if (e.target.closest('.auth-panel') || e.target.closest('.color-bar-wrap')) return;
     const rect = stage.getBoundingClientRect();
     const clickX = ((e.clientX - rect.left) / rect.width) * state.cw;
     const clickY = ((e.clientY - rect.top) / rect.height) * state.ch;
