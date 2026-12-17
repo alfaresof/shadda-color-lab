@@ -726,6 +726,13 @@
       });
       tokenStripEl.appendChild(btn);
     });
+
+    const seaLink = document.getElementById("open-sea-preview");
+    if (seaLink) {
+      seaLink.href = state.customPrimary
+        ? `./sea/?color=${encodeURIComponent(state.customPrimary.replace("#", ""))}`
+        : `./sea/?theme=${encodeURIComponent(state.palette)}`;
+    }
   }
 
   function syncControls() {

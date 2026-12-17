@@ -1,0 +1,464 @@
+/* ==========================================================================
+   شدّة — معك شدّة بشدة
+   Realistic Ghibli Anime × Ultra-Light Pixel Finish
+   Plain Logo + Dark-Mode Sea-Glass Email Form + Shadda Multi-Color Switcher
+   ========================================================================== */
+
+@font-face {
+  font-family: 'ThmanyahSerif';
+  src: url('../assets/fonts/thmanyahseriftext-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ThmanyahSerif';
+  src: url('../assets/fonts/thmanyahseriftext-Black.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ReadexBrand';
+  src: url('../assets/fonts/ReadexPro-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #0d2f3f;
+  --accent: #32bfca;
+  --accent-rgb: 50, 191, 202;
+  --btn-text: #f4fbfb;
+  --status-color: #0b3446;
+  --status-shadow: 0 1px 10px rgba(255, 255, 255, 0.72);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #164f66;
+  font-family: 'ThmanyahSerif', 'ReadexBrand', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Full-Viewport Living Seascape Stage
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.layer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene-canvas {
+  z-index: 1;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.bloom-canvas {
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   Open-Sky Hero — Plain Shadda Logo + Tagline + Dark-Mode Sea-Glass Signup
+   ========================================================================== */
+
+.hero {
+  position: absolute;
+  top: clamp(5vh, 8.5vh, 11vh);
+  inset-inline: 0;
+  margin-inline: auto;
+  z-index: 5;
+  width: min(92vw, 480px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Pure, untouched, solid official logo — zero sea glass, zero ornaments */
+.logo-wrap {
+  width: clamp(200px, 28vw, 290px);
+  pointer-events: none;
+}
+
+.shadda-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--ink);
+}
+
+body.theme-ready .shadda-logo {
+  transition: fill 0.35s ease;
+}
+
+/* Plain tagline directly beneath logo */
+.tagline {
+  margin-top: clamp(12px, 1.8vh, 18px);
+  font-family: 'ThmanyahSerif', 'ReadexBrand', serif;
+  font-weight: 800;
+  font-size: clamp(1.38rem, 2.5vw, 1.92rem);
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+body.theme-ready .tagline {
+  transition: color 0.35s ease;
+}
+
+/* ==========================================================================
+   Dark-Mode Frosted Sea-Glass Email Input & Submit Button
+   ========================================================================== */
+
+.signup-form {
+  margin-top: clamp(20px, 3vh, 28px);
+  width: min(90vw, 420px);
+  pointer-events: auto;
+}
+
+.seaglass-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 21, 27, 0.78) 0%,
+    rgba(8, 14, 19, 0.84) 100%
+  );
+  border: 1.25px solid rgba(var(--accent-rgb), 0.36);
+  box-shadow:
+    0 20px 44px -12px rgba(4, 10, 16, 0.46),
+    0 4px 14px -4px rgba(4, 10, 16, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -2px 10px rgba(var(--accent-rgb), 0.14);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.seaglass-bar:focus-within {
+  border-color: rgba(var(--accent-rgb), 0.78);
+  box-shadow:
+    0 22px 48px -12px rgba(4, 10, 16, 0.54),
+    0 0 0 3px rgba(var(--accent-rgb), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -2px 12px rgba(var(--accent-rgb), 0.20);
+}
+
+.glass-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  filter: url(#seaglass-frost);
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.email-input {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 18px 10px 10px;
+  font-family: 'ReadexBrand', 'ThmanyahSerif', sans-serif;
+  font-size: 0.95rem;
+  color: #f3f9f9;
+  caret-color: var(--accent);
+  direction: rtl;
+  text-align: right;
+}
+
+.email-input::placeholder {
+  color: rgba(226, 238, 240, 0.56);
+}
+
+/* Dark-Mode Sea-Glass Submit Button */
+.seaglass-btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid rgba(var(--accent-rgb), 0.52);
+  border-radius: 999px;
+  padding: 10px 26px;
+  cursor: pointer;
+  font-family: 'ThmanyahSerif', 'ReadexBrand', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--btn-text);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--accent-rgb), 0.34) 0%,
+    rgba(12, 18, 24, 0.90) 100%
+  );
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 8px rgba(var(--accent-rgb), 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform 0.16s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.seaglass-btn:hover {
+  border-color: rgba(var(--accent-rgb), 0.85);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--accent-rgb), 0.52) 0%,
+    rgba(14, 22, 28, 0.92) 100%
+  );
+  box-shadow:
+    0 8px 22px -4px rgba(0, 0, 0, 0.52),
+    0 0 16px rgba(var(--accent-rgb), 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.seaglass-btn:active {
+  transform: scale(0.96);
+}
+
+.form-status {
+  margin-top: 9px;
+  min-height: 1.25em;
+  font-family: 'ReadexBrand', 'ThmanyahSerif', sans-serif;
+  font-size: 0.84rem;
+  color: var(--status-color);
+  text-shadow: var(--status-shadow);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.form-status.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.form-status.error {
+  color: #fca5a5;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================================================
+   Minimal Dark Sea-Glass Color Preview Bar (Bottom)
+   ========================================================================== */
+
+.color-bar-wrap {
+  position: absolute;
+  bottom: clamp(14px, 2.2vh, 24px);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: 94vw;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(10, 16, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 12px 30px -8px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transform: translateZ(0);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.swatch {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sw);
+  border: 2px solid rgba(255, 255, 255, 0.26);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.16);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.swatch.is-active {
+  transform: scale(1.22);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.28), 0 0 12px var(--sw);
+}
+
+.bar-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-inline: 2px;
+}
+
+.custom-swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.custom-swatch:hover {
+  transform: scale(1.14);
+  border-color: #ffffff;
+}
+
+.sr-color-input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.custom-plus {
+  font-size: 0.9rem;
+  line-height: 1;
+  color: #f0f9f9;
+  pointer-events: none;
+}
+
+.active-theme-name {
+  font-family: 'ReadexBrand', 'ThmanyahSerif', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(240, 249, 250, 0.86);
+  padding-inline: 4px 2px;
+  white-space: nowrap;
+}
+
+.back-lab-link {
+  text-decoration: none;
+  font-family: 'ReadexBrand', 'ThmanyahSerif', sans-serif;
+  font-size: 0.78rem;
+  color: #e8f7f7;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 16, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.36);
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.back-lab-link:hover {
+  background: rgba(18, 28, 36, 0.86);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .hero {
+    top: 5.5vh;
+  }
+
+  .logo-wrap {
+    width: clamp(180px, 56vw, 240px);
+  }
+
+  .signup-form {
+    width: min(90vw, 355px);
+  }
+
+  .email-input {
+    padding: 9px 14px 9px 8px;
+    font-size: 0.9rem;
+  }
+
+  .seaglass-btn {
+    padding: 9px 18px;
+    font-size: 0.9rem;
+  }
+
+  .color-bar {
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+  }
+
+  .active-theme-name {
+    display: none;
+  }
+}
